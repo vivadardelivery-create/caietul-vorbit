@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caietul Vorbit</title>
+<meta name="description" content="Spui ce ai stropit și registrul se scrie singur. Încearcă proba.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Caietul Vorbit">
+<meta property="og:description" content="Spui ce ai stropit și registrul se scrie singur. Apasă microfonul și încearcă.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2712%27 fill=%27%23c62a17%27/%3E%3Crect x=%279.5%27 y=%275%27 width=%275%27 height=%279%27 rx=%272.5%27 fill=%27white%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1c12);--ink:light-dark(#0f2e1c,#eaf3e6);--soft:light-dark(#4a6152,#a9bfae);--field:light-dark(#ffd91a,#143a23);--fieldink:light-dark(#0f2e1c,#ffe45c);--leaf:light-dark(#e6f2dc,#12301e);--line:light-dark(#c9d8c4,#2c4d38);--red:light-dark(#c62a17,#ff8a73);--btn:light-dark(#0f2e1c,#ffd91a);--btnink:light-dark(#fff,#0f2e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+button{flex:none}button,.go{font:600 16px/1.2 Barlow,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main,.go{background:var(--btn);border-color:var(--btn);color:var(--btnink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field);color:var(--fieldink);padding:18px 0 0;overflow:hidden}
+.hero .in{padding:0 max(5vw,16px);max-width:1220px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.top b{font:700 22px "Barlow Semi Condensed",sans-serif}
+.hero h1{margin-top:clamp(28px,6vw,60px);max-width:15ch}
+.hero p{margin:16px 0 22px;font-size:19px;max-width:46ch}
+.mic{width:34px;height:34px;flex:none}
+.talk{display:inline-flex;align-items:center;gap:14px;background:#c62a17;border:0;color:#fff;font-size:22px;font-weight:600;min-height:72px;padding:12px 28px 12px 22px;border-radius:40px;text-align:start}
+.hero>svg{display:block;width:100%;height:clamp(210px,27.5vw,520px);margin-top:12px}
+@media(min-width:900px){.hero>svg{margin-top:-190px}}
+</style>
+<header class="hero">
+  <div class="in">
+    <div class="top"><b>Caietul Vorbit</b><span>În pregătire</span></div>
+    <h1>Spui ce ai stropit. Registrul se scrie singur.</h1>
+    <p>Trimiți un mesaj vocal din tractor. Primești înapoi rândul completat și îl confirmi cu un „da”.</p>
+    <button type="button" class="talk" id="heromic"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Apasă aici și vorbește</span></button>
+  </div>
+  <svg viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Tractor cu instalație de stropit într-un lan de rapiță, din care pleacă un mesaj vocal">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f3a"/><stop offset="1" stop-color="#1d5a2c"/></linearGradient></defs>
+    <path d="M0 236Q300 190 620 214T1200 190V330H0Z" fill="#8fbf4a"/>
+    <path d="M0 262Q340 226 700 244T1200 226V330H0Z" fill="url(#g)"/>
+    <g fill="#ffe34d" id="fl"></g>
+    <g stroke="var(--fieldink)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M500 196H742M520 196V214M560 196V214M600 196V214M640 196V214M680 196V214"/></g>
+    <g fill="#fff" opacity=".6"><path d="M520 216l-13 34h26zM560 216l-13 34h26zM600 216l-13 34h26zM640 216l-13 34h26zM680 216l-13 34h26z"/></g>
+    <rect x="700" y="148" width="92" height="66" rx="14" fill="#f4f7f1"/><path d="M700 188h92v12a14 14 0 0 1-14 14h-64a14 14 0 0 1-14-14z" fill="#c9d8c4"/>
+    <path d="M790 206h50" stroke="#0f2e1c" stroke-width="8"/>
+    <path d="M836 212V108q0-10 10-10h78q9 0 12 9l18 53h78q16 0 16 16v42H836z" fill="#d8321f"/>
+    <path d="M836 192h212v26H836z" fill="#a32113"/>
+    <path d="M850 112h68l17 50h-85z" fill="#cfe9f5"/><path d="M850 112h30l-30 40z" fill="#fff" opacity=".7"/>
+    <circle cx="890" cy="140" r="11" fill="#0f2e1c"/><path d="M873 162q0-14 17-14t17 14z" fill="#0f2e1c"/>
+    <path d="M1000 160v-46" stroke="var(--fieldink)" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#13241a"><circle cx="876" cy="222" r="46"/><circle cx="1018" cy="236" r="31"/><circle cx="745" cy="236" r="28"/></g>
+    <g fill="#ffd91a"><circle cx="876" cy="222" r="20"/><circle cx="1018" cy="236" r="13"/><circle cx="745" cy="236" r="11"/></g>
+    <path d="M640 22h222q16 0 16 16v34q0 16-16 16h-6l4 20-26-20H640q-16 0-16-16V38q0-16 16-16z" fill="#fff"/>
+    <path d="M648 42l18 13-18 13z" fill="#d8321f"/>
+    <g stroke="#0f2e1c" stroke-width="5" stroke-linecap="round"><path d="M684 50v10M698 42v26M712 47v16M726 38v34M740 46v18M754 51v8M768 41v28M782 47v16M796 37v36M810 46v18M824 51v8M838 45v20"/></g>
+  </svg>
+</header>
+
+<style>
+#demo .in{display:grid;gap:24px}
+.demo{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:860px){.demo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.chat,.reg{border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.bar{background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:10px}
+#log{max-height:380px;overflow-y:auto;padding:16px;background:var(--leaf);display:flex;flex-direction:column;gap:12px;font-size:20px;line-height:1.4}
+.m{max-width:90%;padding:12px 16px;border-radius:14px;background:var(--bg);align-self:flex-start;white-space:pre-line}
+.m.me{align-self:flex-end;background:var(--field);color:light-dark(#0f2e1c,#fff)}
+.pad{padding:18px 16px;display:grid;gap:14px;justify-items:center;text-align:center}
+#mic{width:124px;height:124px;border-radius:50%;background:#c62a17;border:0;color:#fff;display:grid;place-items:center;padding:0}
+#mic .mic{width:62px;height:62px}
+#mic.on{background:#0c7a3d;animation:p 1.2s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 18px color-mix(in srgb,#0c7a3d 28%,transparent)}}
+#say{font-size:22px;font-weight:600;line-height:1.25}
+#try{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+#try button{font-size:20px;min-height:60px;padding:10px 20px;border-radius:14px}
+#try .yes{background:#0c7a3d;border-color:#0c7a3d;color:#fff;flex:1 1 130px}#try .nay{flex:1 1 130px}
+#f{display:grid;gap:10px;width:100%;text-align:start}#f[hidden]{display:none}#f>div{display:flex;gap:8px}
+#f p{font-size:18px}#f .mic{width:22px;height:22px;vertical-align:-5px}
+input,select{font:18px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:10px;min-height:54px;padding:8px 14px;width:100%}
+.link{border:0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.reg .body{padding:16px;display:grid;gap:14px;font-size:19px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr)}
+dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{font-weight:600}dd.no{color:var(--red)}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.row button{border-width:1px;font-size:15px;padding:8px 12px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="band" id="demo"><div class="in">
+  <div><h2>Încearcă acum</h2>
+  <p style="margin-top:12px;font-size:20px">Spune, de exemplu: <b>„Am dat erbicid, 2 litri la hectar, pe parcela 5.”</b></p></div>
+  <div class="demo">
+    <div class="chat">
+      <div class="bar"><span>Vorbești cu caietul</span><span>probă</span></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="pad">
+        <div id="try"></div>
+        <button type="button" id="mic" aria-label="Apasă și vorbește"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <div id="say" role="status">Apasă și vorbește</div>
+        <form id="f" hidden><p id="hint"></p><div><input id="msg" autocomplete="off" lang="ro" enterkeyhint="send" aria-label="Ce ai stropit"><button class="main">Trimite</button></div></form>
+        <div class="acts" style="justify-content:center"><button type="button" class="link" id="ex">Arată-mi un exemplu</button><button type="button" class="link" id="wr">Vreau să scriu</button></div>
+      </div>
+    </div>
+    <div class="reg">
+      <div class="bar"><span>Caietul tău</span><span id="cnt"></span></div>
+      <div class="body"><div id="draft"></div><div id="rows" style="display:grid;gap:10px"></div>
+      <div class="acts"><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
+      <p class="small" id="note" role="status"></p></div>
+    </div>
+  </div>
+  <p class="small">Este o probă. Ferma, parcelele și numerele de autorizație sunt inventate, iar proba înțelege doar propoziții simple. Nu este o recomandare de tratament. Pe unele telefoane, vocea este transformată în text de serviciul browserului sau al tastaturii.</p>
+</div></section>
+
+<style>
+.how{background:var(--leaf)}
+.two{display:grid;gap:28px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two h3{margin-bottom:10px}ul{margin:0;padding-left:20px}li{margin:6px 0}
+</style>
+<section class="band how"><div class="in">
+  <h2>Ferma o descrii o dată. Apoi doar vorbești.</h2>
+  <div class="two">
+    <div><h3>O singură dată</h3><ul><li>Parcelele și suprafața lor</li><li>Cultura de pe fiecare parcelă</li><li>Produsele pe care le folosești, cu numărul de autorizație de pe etichetă</li></ul></div>
+    <div><h3>La fiecare stropire</h3><ul><li>Ce produs ai dat</li><li>Câți litri sau câte kilograme la hectar</li><li>Pe ce parcelă și când</li></ul></div>
+    <div><h3>La control</h3><ul><li>Un tabel cu toate tratamentele, în ordine</li><li>Fișier pentru calculator și variantă de tipărit</li><li>Fiecare rând, confirmat de tine</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Ce știm sigur despre registrul electronic</h2>
+  <div class="two">
+    <div><h3>Europa îl cere electronic</h3><p>Regulamentul UE 2023/564 cere utilizatorilor profesioniști o evidență electronică, pe care calculatorul o poate citi. <a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32023R0564">Vezi regulamentul</a></p></div>
+    <div><h3>Termenul anunțat: 1 ianuarie 2027</h3><p>L-a anunțat Autoritatea Națională Fitosanitară în septembrie 2025. <a href="https://agrointel.ro/339391/romeo-soldea-anf-fermierii-perioada-de-gratie-de-un-an-pentru-trecerea-la-registrul-electronic-al-tratamentelor">Vezi anunțul</a></p></div>
+    <div><h3>Legea română acceptă încă hârtia</h3><p>OUG 53/2025, la articolul 50, vorbește de registru „în format scriptic sau electronic”. <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/302716">Vezi ordonanța</a></p></div>
+  </div>
+  <p style="margin-top:24px">Întreabă la oficiul fitosanitar din județ ce ți se aplică ție. <span class="small">Informații verificate pe 28 decembrie 2026.</span></p>
+</div></section>
+
+<style>
+.join{background:var(--field);color:light-dark(#0f2e1c,#f2f7ee)}
+.join .in{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.price{font:700 clamp(52px,9vw,84px)/1 "Barlow Semi Condensed",sans-serif;margin:20px 0 6px}
+.ask{background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;display:grid;gap:16px}.ask h3{font-size:32px}.ask p{font-size:19px}.ask .small{font-size:15px}
+.wa{background:#0c7a3d;color:#fff;font-size:22px;font-weight:600;text-decoration:none;text-align:center;padding:20px;border-radius:40px}
+</style>
+<section class="band join" id="inscriere"><div class="in">
+  <div><h2>Căutăm primii 20 de fermieri</h2>
+    <p style="margin-top:14px">Aplicația nu e gata. O construim doar dacă vă folosește cu adevărat.</p>
+    <p class="price">39 lei</p><p>pe lună, prețul la care ne gândim. Nu plătești nimic acum.</p></div>
+  <div class="ask">
+    <h3>Ți-ar folosi?</h3>
+    <p>Scrie-ne pe WhatsApp, în cuvintele tale. Spune-ne câte hectare lucrezi și ce ți-a plăcut sau nu.</p>
+    <a class="wa" href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-ne pe WhatsApp</a>
+    <p class="small">0747 460 037, VIVADAR DIGITAL. Folosim mesajul doar ca să-ți răspundem și îl ștergem la cerere.</p>
+  </div>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:19px;padding:12px 0}details p{padding-bottom:16px}
+footer{background:light-dark(#0f2e1c,#07130c);color:#eaf3e6}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="band"><div class="in">
+  <h2 style="margin-bottom:16px">Întrebări firești</h2>
+  <details open><summary>Îmi spune ce să stropesc?</summary><p>Nu. Notează doar ce ai făcut. Produsul și doza le alegi tu, după etichetă și specialist.</p></details>
+  <details open><summary>Dacă înțelege greșit?</summary><p>Nimic nu intră în registru până nu confirmi. Dacă ceva nu e bine, spui ce să schimbe.</p></details>
+  <details><summary>Trimite datele și în portalul statului?</summary><p>Încă nu știm dacă se poate automat. Verificăm înainte să promitem ceva. Până atunci, primești registrul ca fișier.</p></details>
+  <details><summary>Merge fără semnal?</summary><p>Vocalul se înregistrează pe telefon și pleacă atunci când revine semnalul, ca orice mesaj.</p></details>
+</div></section>
+<footer class="band" style="padding-block:28px"><div class="in"><b>Caietul Vorbit</b><span>Un proiect VIVADAR DIGITAL, București</span><span>vivadardigital@gmail.com</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let fl='';for(let i=0;i<150;i++){const x=(i*83)%1200,y=258+(i*37)%70;fl+=`<circle cx="${x}" cy="${y}" r="${3+y/90}"/>`}$('fl').innerHTML=fl;
+
+const PARC={3:{c:'Rapiță',ha:8},5:{c:'Grâu',ha:12.4},7:{c:'Porumb',ha:21.5}};
+const PROD=[['erbicid','Erbicid Lan'],['fungicid','Fungicid Spic'],['insecticid','Insecticid Brazdă']];
+const EX=['Am dat erbicid, 2 litri la hectar, pe parcela 5, azi la ora 7','Am stropit ieri rapița cu fungicid','Insecticid, o jumătate de litru la hectar, la porumb, numai pe 5 hectare'];
+const NUM={un:1,o:1,unu:1,una:1,doi:2,doua:2,trei:3,patru:4,cinci:5,sase:6,sapte:7,opt:8,noua:9,zece:10};
+const Q={prod:'Ce produs ai folosit?',doza:'Cât ai dat la hectar?',parc:'Pe ce parcelă?',data:'Când ai stropit?',fix:'Ce schimbăm?'};
+const fmt=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:2});
+const day=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'})};
+let S={log:[],d:null,ask:'',rows:[],ex:0,form:{}};
+const HELLO='Bună! Ce ai stropit?';
+
+function parse(raw){
+  const U='(litri|litru|l|kg|kilograme|kilogram|kile|kil|grame|gram|g|ml|mililitri)';
+  let t=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(?:\bo )?jumatate de /g,'0.5 ').replace(/(\d),(\d)/g,'$1.$2').replace(/\b[a-z]+\b/g,w=>w in NUM?NUM[w]:w);
+  t=t.replace(new RegExp('(\\d+)\\s*'+U+' (?:si )?(?:jumatate|jumate)'),(_,n,u)=>(+n+.5)+' '+u);
+  const o={};let m;
+  const p=PROD.find(p=>t.includes(p[0]));if(p)o.prod=p[1];
+  if((m=t.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+U+'\\s*(?:la|pe|\\/)\\s*(?:1 )?(?:hectar|ha)\\b')))||(S.ask==='doza'&&(m=t.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+U+'\\b'))))){
+    const u=m[2];if(+m[1]>0)o.doza=fmt(+m[1])+' '+(u[0]==='l'?(+m[1]===1?'litru':'litri'):u[0]==='k'?'kg':u[0]==='m'?'ml':'g')+' la hectar'}
+  if(m=t.match(/(?:parcela|sola|lotul)\s*(?:numarul\s*|nr\.?\s*)?(\d+)/)||(S.ask==='parc'&&t.match(/(\d+)/)))o.parc=+m[1];
+  else if(/rapit/.test(t))o.parc=3;else if(/\bgrau/.test(t))o.parc=5;else if(/porumb/.test(t))o.parc=7;
+  if(m=t.match(/pe\s+(\d+(?:\.\d+)?)\s*(?:ha|hectare)\b/))o.ha=+m[1];
+  if(/alaltaieri/.test(t))o.data=day(2);else if(/\bieri/.test(t))o.data=day(1);else if(/\b(azi|astazi|acum)\b/.test(t))o.data=day(0);
+  if((m=t.match(/ora\s+(\d{1,2})(?:[:.](\d{2}))?/))&&+m[1]<24&&+(m[2]||0)<60)o.ora=m[1].padStart(2,'0')+':'+(m[2]||'00');
+  o.yes=/^\s*(da|corect|e corect|e bine|asa e|ok|gata|salveaza)\b/.test(t);o.no=/^\s*(nu|gresit)\b/.test(t);
+  return o;
+}
+const say=(t,me)=>S.log.push({t,me});
+function send(raw){
+  raw=raw.trim().slice(0,300);if(!raw)return;say(raw,1);
+  const o=parse(raw),KS=['prod','doza','parc','ha','data','ora'];
+  if(S.ask==='prod'&&!o.prod&&!o.no&&!o.yes&&!KS.some(k=>k in o))o.prod=raw.replace(/[.!?]+$/,'').slice(0,40);
+  const has=KS.some(k=>k in o);
+  if(S.d&&S.ask==='ok'&&o.yes&&!has){S.rows.unshift(S.d);S.d=null;S.ask='';say('Gata, am scris în caiet.');return draw(1)}
+  if(!has&&o.no&&S.d){S.ask='fix';say(Q.fix);return draw(1)}
+  if(!has){say(S.ask==='doza'?'Nu am înțeles. Spune, de exemplu: 2 litri la hectar.':S.ask==='parc'?'Nu am înțeles. Alege parcela de mai jos.':'Nu am înțeles. Spune, de exemplu: am dat erbicid, 2 litri la hectar, pe parcela 5.');return draw(1)}
+  const d=S.d||{data:day(0)};let warn='';
+  for(const k of['prod','doza','data','ora'])if(o[k])d[k]=o[k];
+  if('parc'in o){if(PARC[o.parc]){d.parc=o.parc;d.cult=PARC[o.parc].c;d.ha=PARC[o.parc].ha}else warn=`Nu ai parcela ${o.parc}. `}
+  if('ha'in o&&d.parc){if(o.ha>0&&o.ha<=PARC[d.parc].ha)d.ha=o.ha;else warn+=`Parcela ${d.parc} are doar ${fmt(PARC[d.parc].ha)} hectare. `}
+  S.d=d;
+  S.ask=!d.prod?'prod':!d.doza?'doza':!d.parc?'parc':'ok';
+  say(warn+(S.ask==='ok'?`Am înțeles așa:\n${d.prod}, ${d.doza}\nParcela ${d.parc}, ${d.cult}, ${fmt(d.ha)} hectare\n${d.data}${d.ora?', ora '+d.ora:''}\n\nE bine?`:Q[S.ask]));
+  draw(1);
+}
+const btn=(t,v,c='')=>`<button type="button" class="${c}" data-v="${v}">${t}</button>`;
+function draw(talk){
+  $('log').innerHTML=[{t:HELLO},...S.log].map(m=>`<div class="m${m.me?' me':''}">${esc(m.t)}</div>`).join('');
+  $('log').scrollTop=1e6;
+  $('try').innerHTML=S.ask==='ok'?btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'):S.ask==='parc'?Object.entries(PARC).map(([n,p])=>btn(`Parcela ${n}, ${p.c}`,'Parcela '+n)).join(''):S.ask==='data'?btn('Azi','Azi')+btn('Ieri','Ieri')+btn('Alaltăieri','Alaltăieri'):S.ask==='fix'?['prod:Produsul','doza:Cantitatea','parc:Parcela','data:Ziua'].map(x=>`<button type="button" data-k="${x.split(':')[0]}">${x.split(':')[1]}</button>`).join(''):'';
+  $('try').style.display=$('try').innerHTML?'':'none';
+  const d=S.d,c=(l,v)=>`<dt>${l}</dt><dd class="${v?'':'no'}">${v?esc(v):'lipsește'}</dd>`;
+  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod)+c('Cât',d.doza)+c('Unde',d.parc&&`Parcela ${d.parc}, ${d.cult}`)+c('Suprafață',d.ha&&fmt(d.ha)+' hectare')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Aici se scrie singur ce spui.</p>';
+  $('rows').innerHTML=S.rows.map((r,i)=>`<div class="row"><div><b>${esc(r.prod)}, ${esc(r.doza)}</b><br>Parcela ${r.parc}, ${esc(r.cult)}, ${fmt(r.ha)} hectare<br><span class="small">${esc(r.data)}${r.ora?', ora '+esc(r.ora):''}</span></div><button type="button" data-del="${i}" aria-label="Șterge rândul ${i+1}">Șterge</button></div>`).join('');
+  $('cnt').textContent=S.rows.length===1?'1 scris':S.rows.length+' scrise';
+  if(talk)speak(S.log.at(-1).t);
+}
+
+/* Voce: pe site propriu ascultă direct; în ferestre fără acces la microfon deschide tastatura. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,spoke=false;
+const status=t=>$('say').textContent=t;
+function speak(t){const y=window.speechSynthesis,v=spoke&&y?.getVoices().find(v=>/^ro/i.test(v.lang));if(!v)return;y.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\n+/g,'. '));u.voice=v;u.lang=v.lang;y.speak(u)}
+function keyboard(voice){$('f').hidden=false;$('hint').innerHTML=voice?`Apasă în căsuța de mai jos, apoi pe microfonul mic ${document.querySelector('.mic').outerHTML} de pe tastatura telefonului și vorbește. La final, apasă Trimite.`:'Scrie cum ai vorbi, apoi apasă Trimite.';$('msg').focus()}
+function listen(){
+  if(rec){rec.stop();return}
+  if(!direct){status('Vorbește de la tastatură');keyboard(true);return}
+  window.speechSynthesis?.cancel();let got='',bad='';
+  rec=new SR();rec.lang='ro-RO';rec.interimResults=true;
+  rec.onstart=()=>{$('mic').classList.add('on');status('Te ascult. Vorbește acum.')};
+  rec.onresult=e=>{got=[...e.results].map(r=>r[0].transcript).join(' ');status('„'+got+'”')};
+  rec.onerror=e=>bad=e.error;
+  rec.onend=()=>{rec=null;$('mic').classList.remove('on');
+    if(got.trim()){spoke=true;status('Apasă și vorbește');send(got)}
+    else if(/not-allowed|service|audio-capture|language|network/.test(bad)){direct=false;status('Microfonul e blocat aici. Folosește tastatura.');keyboard(true)}
+    else status('Nu am auzit nimic. Mai apasă o dată.')};
+  try{rec.start()}catch{rec=null;direct=false;keyboard(true)}
+}
+$('mic').addEventListener('click',listen);
+$('heromic').addEventListener('click',()=>{listen();$('demo').querySelector('.pad').scrollIntoView({block:'center'})});
+$('wr').addEventListener('click',()=>keyboard(false));
+$('ex').addEventListener('click',()=>{S.d=null;S.ask='';send(EX[S.ex++%EX.length])});
+$('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){S.ask=b.dataset.k;say(b.textContent,1);say(Q[S.ask]);draw(1)}else send(b.dataset.v)});
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';$('msg').blur();if(v.trim()){$('f').hidden=true;status('Apasă și vorbește')}send(v)});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.rows.splice(+b.dataset.del,1);$('note').textContent='Rând șters.';draw()}});
+$('reset').addEventListener('click',()=>{S={...S,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
+$('copy').addEventListener('click',async()=>{
+  if(!S.rows.length){$('note').textContent='Caietul e gol. Apasă întâi DA la un rând.';return}
+  const t=[['Produs','Cantitate','Parcelă','Cultură','Suprafață (ha)','Data','Ora'],...S.rows.map(r=>[r.prod,r.doza,r.parc,r.cult,fmt(r.ha),r.data,r.ora||''])].map(r=>r.join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('note').textContent='Copiat. Îl poți lipi într-un tabel.'}catch{$('note').textContent='Telefonul nu a permis copierea.'}});
+draw();
+}
+</script>
+</body>
+</html>
