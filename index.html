@@ -29,6 +29,7 @@ button.main,.go{background:var(--btn);border-color:var(--btn);color:var(--btnink
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .small{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body:not([data-m=solar]) [data-for=solar],body[data-m=solar] [data-for=camp]{display:none!important}
 </style>
 </head>
 <body>
@@ -49,10 +50,11 @@ button.main,.go{background:var(--btn);border-color:var(--btn);color:var(--btnink
   <div class="in">
     <div class="top"><b>Caietul Vorbit</b><span>În pregătire</span></div>
     <h1>Spui ce ai stropit. Registrul se scrie singur.</h1>
-    <p>Trimiți un mesaj vocal din tractor. Primești înapoi rândul completat și îl confirmi cu un „da”.</p>
+    <p data-for="camp">Trimiți un mesaj vocal din tractor. Primești înapoi rândul completat și îl confirmi cu un „da”.</p>
+    <p data-for="solar">Vorbești la telefon, chiar din solar. Caietul scrie rândul, iar tu îl confirmi cu un „da”.</p>
     <button type="button" class="talk" id="heromic"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Apasă aici și vorbește</span></button>
   </div>
-  <svg viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Tractor cu instalație de stropit într-un lan de rapiță, din care pleacă un mesaj vocal">
+  <svg data-for="camp" viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Tractor cu instalație de stropit într-un lan de rapiță, din care pleacă un mesaj vocal">
     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f3a"/><stop offset="1" stop-color="#1d5a2c"/></linearGradient></defs>
     <path d="M0 236Q300 190 620 214T1200 190V330H0Z" fill="#8fbf4a"/>
     <path d="M0 262Q340 226 700 244T1200 226V330H0Z" fill="url(#g)"/>
@@ -71,6 +73,18 @@ button.main,.go{background:var(--btn);border-color:var(--btn);color:var(--btnink
     <path d="M640 22h222q16 0 16 16v34q0 16-16 16h-6l4 20-26-20H640q-16 0-16-16V38q0-16 16-16z" fill="#fff"/>
     <path d="M648 42l18 13-18 13z" fill="#d8321f"/>
     <g stroke="#0f2e1c" stroke-width="5" stroke-linecap="round"><path d="M684 50v10M698 42v26M712 47v16M726 38v34M740 46v18M754 51v8M768 41v28M782 47v16M796 37v36M810 46v18M824 51v8M838 45v20"/></g>
+  </svg>
+  <svg data-for="solar" viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Solar cu roșii, din care pleacă un mesaj vocal">
+    <path d="M0 236Q300 200 620 224T1200 206V330H0Z" fill="#8fbf4a"/><path d="M0 268Q340 246 700 256T1200 248V330H0Z" fill="#2f7a34"/>
+    <path d="M520 276V190Q520 96 640 96H1060Q1180 96 1180 190V276Z" fill="#fff" opacity=".62"/>
+    <path d="M530 262H1170V278H530Z" fill="#7a4a28"/>
+    <path d="M588 262V176" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="601" cy="194" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 601 194)"/><ellipse cx="576" cy="203" rx="13" ry="7" fill="#3a8536" transform="rotate(24 576 203)"/><ellipse cx="575" cy="218" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 575 218)"/><ellipse cx="600" cy="227" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 600 227)"/><ellipse cx="601" cy="242" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 601 242)"/><ellipse cx="576" cy="251" rx="13" ry="7" fill="#3a8536" transform="rotate(24 576 251)"/><path d="M646 262V164" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="633" cy="182" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 633 182)"/><ellipse cx="658" cy="191" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 658 191)"/><ellipse cx="659" cy="206" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 659 206)"/><ellipse cx="634" cy="215" rx="13" ry="7" fill="#3a8536" transform="rotate(24 634 215)"/><ellipse cx="633" cy="230" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 633 230)"/><ellipse cx="658" cy="239" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 658 239)"/><path d="M704 262V170" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="717" cy="188" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 717 188)"/><ellipse cx="692" cy="197" rx="13" ry="7" fill="#3a8536" transform="rotate(24 692 197)"/><ellipse cx="691" cy="212" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 691 212)"/><ellipse cx="716" cy="221" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 716 221)"/><ellipse cx="717" cy="236" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 717 236)"/><ellipse cx="692" cy="245" rx="13" ry="7" fill="#3a8536" transform="rotate(24 692 245)"/><path d="M762 262V162" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="749" cy="180" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 749 180)"/><ellipse cx="774" cy="189" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 774 189)"/><ellipse cx="775" cy="204" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 775 204)"/><ellipse cx="750" cy="213" rx="13" ry="7" fill="#3a8536" transform="rotate(24 750 213)"/><ellipse cx="749" cy="228" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 749 228)"/><ellipse cx="774" cy="237" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 774 237)"/><path d="M820 262V168" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="833" cy="186" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 833 186)"/><ellipse cx="808" cy="195" rx="13" ry="7" fill="#3a8536" transform="rotate(24 808 195)"/><ellipse cx="807" cy="210" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 807 210)"/><ellipse cx="832" cy="219" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 832 219)"/><ellipse cx="833" cy="234" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 833 234)"/><ellipse cx="808" cy="243" rx="13" ry="7" fill="#3a8536" transform="rotate(24 808 243)"/><path d="M878 262V160" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="865" cy="178" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 865 178)"/><ellipse cx="890" cy="187" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 890 187)"/><ellipse cx="891" cy="202" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 891 202)"/><ellipse cx="866" cy="211" rx="13" ry="7" fill="#3a8536" transform="rotate(24 866 211)"/><ellipse cx="865" cy="226" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 865 226)"/><ellipse cx="890" cy="235" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 890 235)"/><path d="M936 262V172" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="949" cy="190" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 949 190)"/><ellipse cx="924" cy="199" rx="13" ry="7" fill="#3a8536" transform="rotate(24 924 199)"/><ellipse cx="923" cy="214" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 923 214)"/><ellipse cx="948" cy="223" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 948 223)"/><ellipse cx="949" cy="238" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 949 238)"/><ellipse cx="924" cy="247" rx="13" ry="7" fill="#3a8536" transform="rotate(24 924 247)"/><path d="M994 262V164" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="981" cy="182" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 981 182)"/><ellipse cx="1006" cy="191" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 1006 191)"/><ellipse cx="1007" cy="206" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 1007 206)"/><ellipse cx="982" cy="215" rx="13" ry="7" fill="#3a8536" transform="rotate(24 982 215)"/><ellipse cx="981" cy="230" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 981 230)"/><ellipse cx="1006" cy="239" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 1006 239)"/><path d="M1052 262V174" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="1065" cy="192" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 1065 192)"/><ellipse cx="1040" cy="201" rx="13" ry="7" fill="#3a8536" transform="rotate(24 1040 201)"/><ellipse cx="1039" cy="216" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 1039 216)"/><ellipse cx="1064" cy="225" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 1064 225)"/><ellipse cx="1065" cy="240" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 1065 240)"/><ellipse cx="1040" cy="249" rx="13" ry="7" fill="#3a8536" transform="rotate(24 1040 249)"/><path d="M1110 262V178" stroke="#2f7a34" stroke-width="5" stroke-linecap="round"/><ellipse cx="1097" cy="196" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 1097 196)"/><ellipse cx="1122" cy="205" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 1122 205)"/><ellipse cx="1123" cy="220" rx="15" ry="8" fill="#4c9a3f" transform="rotate(-24 1123 220)"/><ellipse cx="1098" cy="229" rx="13" ry="7" fill="#3a8536" transform="rotate(24 1098 229)"/><ellipse cx="1097" cy="244" rx="15" ry="8" fill="#4c9a3f" transform="rotate(24 1097 244)"/><ellipse cx="1122" cy="253" rx="13" ry="7" fill="#3a8536" transform="rotate(-24 1122 253)"/><circle cx="579" cy="214" r="9" fill="#d8321f"/><circle cx="597" cy="238" r="9" fill="#d8321f"/><circle cx="596" cy="257" r="7" fill="#e8862b"/><circle cx="655" cy="202" r="9" fill="#d8321f"/><circle cx="637" cy="226" r="9" fill="#d8321f"/><circle cx="638" cy="245" r="7" fill="#d8321f"/><circle cx="695" cy="208" r="9" fill="#d8321f"/><circle cx="713" cy="232" r="9" fill="#d8321f"/><circle cx="712" cy="251" r="7" fill="#e8862b"/><circle cx="771" cy="200" r="9" fill="#d8321f"/><circle cx="753" cy="224" r="9" fill="#d8321f"/><circle cx="754" cy="243" r="7" fill="#d8321f"/><circle cx="811" cy="206" r="9" fill="#d8321f"/><circle cx="829" cy="230" r="9" fill="#d8321f"/><circle cx="828" cy="249" r="7" fill="#e8862b"/><circle cx="887" cy="198" r="9" fill="#d8321f"/><circle cx="869" cy="222" r="9" fill="#d8321f"/><circle cx="870" cy="241" r="7" fill="#d8321f"/><circle cx="927" cy="210" r="9" fill="#d8321f"/><circle cx="945" cy="234" r="9" fill="#d8321f"/><circle cx="944" cy="253" r="7" fill="#e8862b"/><circle cx="1003" cy="202" r="9" fill="#d8321f"/><circle cx="985" cy="226" r="9" fill="#d8321f"/><circle cx="986" cy="245" r="7" fill="#d8321f"/><circle cx="1043" cy="212" r="9" fill="#d8321f"/><circle cx="1061" cy="236" r="9" fill="#d8321f"/><circle cx="1060" cy="255" r="7" fill="#e8862b"/><circle cx="1119" cy="216" r="9" fill="#d8321f"/><circle cx="1101" cy="240" r="9" fill="#d8321f"/><circle cx="1102" cy="259" r="7" fill="#d8321f"/>
+    <g fill="none" stroke="#f4f7f1" stroke-width="8"><path d="M520 278V190Q520 96 640 96H1060Q1180 96 1180 190V278"/></g>
+    <g fill="none" stroke="#c9d8c4" stroke-width="4"><path d="M640 98V262M745 97V262M850 97V262M955 97V262M1060 98V262M522 180H1178"/></g>
+    <path d="M560 128Q590 108 640 108H760" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <path d="M640 6h222q16 0 16 16v34q0 16-16 16h-6l4 20-26-20H640q-16 0-16-16V22q0-16 16-16z" fill="#fff"/>
+    <path d="M648 26l18 13-18 13z" fill="#d8321f"/>
+    <g stroke="#0f2e1c" stroke-width="5" stroke-linecap="round"><path d="M684 34v10M698 26v26M712 31v16M726 22v34M740 30v18M754 35v8M768 25v28M782 31v16M796 21v36M810 30v18M824 35v8M838 29v20"/></g>
   </svg>
 </header>
 
@@ -97,6 +111,14 @@ input,select{font:18px Barlow,sans-serif;color:var(--ink);background:var(--bg);b
 #open{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;font-size:21px;border-radius:16px;background:var(--field);border-color:var(--ink);color:light-dark(#0f2e1c,#ffe45c)}#open svg{width:30px;height:30px}
 #vb{border:0;background:transparent;color:inherit;font-size:17px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}.bar{align-items:center;min-height:56px}
 .fresh{animation:f 2.4s ease-out}@keyframes f{0%,60%{background:var(--field)}}#caiet:focus{outline:0}
+.modes[hidden]{display:none}.modes{display:flex;gap:12px;margin-top:18px;max-width:460px}.modes button,#try .pick{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;min-height:64px;border-radius:14px}.modes svg{width:34px;height:34px;flex:none}.modes [aria-pressed=true]{background:#0c7a3d;border-color:#0c7a3d;color:#fff}
+#sheet{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;padding:20px max(4vw,16px) 40px}#sheet[hidden]{display:none}#sheet .top2{max-width:1120px;margin:0 auto 18px;display:grid;gap:14px}#sheet .top2 p{font-size:18px}
+#sheet label{display:grid;gap:4px;font-weight:600}.who{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#sheet .acts button{min-height:60px;font-size:20px;border-radius:14px;padding:10px 22px}
+.scroll{max-width:1120px;margin:auto;overflow-x:auto;border:1px solid var(--soft)}.paper{width:1080px;background:#fff;color:#111;padding:26px;font:13px/1.35 Barlow,sans-serif}
+.paper h4{font:700 17px/1.25 Barlow,sans-serif;text-align:center;margin:14px 0 12px}.paper p{max-width:none;margin:3px 0}.paper table{border-collapse:collapse;width:100%;table-layout:fixed}.paper th,.paper td{border:1px solid #222;padding:5px;vertical-align:top;overflow-wrap:break-word}.paper th{font-weight:600;font-size:11.5px;text-align:center;vertical-align:middle}.paper td{height:34px}.paper .foot{display:flex;justify-content:space-between;margin-top:22px;break-inside:avoid}.paper .foot div{line-height:1.9}.paper tr{break-inside:avoid}.paper small{display:block;margin-top:14px;font-size:11px}
+@page{size:A4 landscape;margin:9mm}
+@media print{body.print>*:not(#sheet){display:none!important}body.print #sheet{position:static;padding:0;overflow:visible;background:#fff}body.print #sheet .top2{display:none}body.print #drag{display:none}body.print .scroll{border:0;overflow:visible;max-width:none}body.print .paper{width:auto;padding:0}}
 .link{border:0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
 .reg .body{padding:16px;display:grid;gap:14px;font-size:19px}
 dl{margin:0;display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr)}
@@ -106,7 +128,9 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 </style>
 <section class="band" id="demo"><div class="in">
   <div><h2>Încearcă acum</h2>
-  <p style="margin-top:12px;font-size:20px">Spune, de exemplu: <b>„Am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.”</b></p></div>
+  <p data-for="camp" style="margin-top:12px;font-size:20px">Spune, de exemplu: <b>„Am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.”</b></p>
+  <p data-for="solar" style="margin-top:12px;font-size:20px">Spune, de exemplu: <b>„Am stropit roșiile, 1.000 de metri, de mană.”</b> Ce lipsește te întreabă caietul.</p>
+  <div class="modes" id="modes" role="group" aria-label="Unde lucrezi"><button type="button" data-mode="camp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24q13-7 26 0M5 29q11-5 22 0M16 20V6M16 12q-5 0-5-5 5 0 5 5M16 12q5 0 5-5-5 0-5 5M16 18q-5 0-5-5 5 0 5 5M16 18q5 0 5-5-5 0-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Câmp</button><button type="button" data-mode="solar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V16Q3 6 16 6t13 10v11zM10 27V8M22 27V8M3 17h26M13 27v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Solar</button></div></div>
   <div class="demo">
     <div class="chat">
       <div class="bar"><span>Vorbești cu caietul</span><button type="button" id="vb" aria-pressed="true"></button></div>
@@ -123,11 +147,11 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
     <div class="reg" id="caiet" tabindex="-1">
       <div class="bar"><span>Caietul tău</span><span id="cnt"></span></div>
       <div class="body"><div id="draft"></div><div id="rows" style="display:grid;gap:10px"></div>
-      <div class="acts"><button id="back" type="button" class="main">Mai notez o stropire</button><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
+      <div class="acts"><button id="back" type="button" class="main">Mai notez o stropire</button><button id="print" type="button">Foaia de printat</button><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
       <p class="small" id="note" role="status"></p></div>
     </div>
   </div>
-  <p class="small">Este o probă și poate înțelege greșit, așa că citește înainte să apeși DA. Produsul din exemple este inventat. Ce notezi rămâne doar pe telefonul tău și se poate pierde dacă ștergi datele browserului. Nu este o recomandare de tratament. Vocea care răspunde este generată de calculator. Pe unele telefoane, ce spui este transformat în text de serviciul browserului sau al tastaturii.</p>
+  <p class="small">Este o probă și poate înțelege greșit, așa că citește înainte să apeși DA. Produsele din exemple sunt inventate. Ce notezi rămâne doar pe telefonul tău și se poate pierde dacă ștergi datele browserului. Nu este o recomandare de tratament. Vocea care răspunde este generată de calculator. Pe unele telefoane, ce spui este transformat în text de serviciul browserului sau al tastaturii.</p>
 </div></section>
 
 <style>
@@ -136,8 +160,14 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 .two h3{margin-bottom:10px}ul{margin:0;padding-left:20px}li{margin:6px 0}
 </style>
 <section class="band how"><div class="in">
-  <h2>Ferma o descrii o dată. Apoi doar vorbești.</h2>
-  <div class="two">
+  <h2 data-for="solar">Solarul îl descrii o dată. Apoi doar vorbești.</h2>
+  <div class="two" data-for="solar">
+    <div><h3>O singură dată</h3><ul><li>Solariile și metrii lor</li><li>Ce legume ai în fiecare</li><li>Câți litri are pompa ta</li></ul></div>
+    <div><h3>La fiecare stropire</h3><ul><li>Ce produs ai pus și cât</li><li>În care solar</li><li>Pentru ce boală sau dăunător</li></ul></div>
+    <div><h3>La dosarul de ajutor</h3><ul><li>Foaia cu coloanele din modelul oficial</li><li>Rândurile în ordinea datei</li><li>O printezi, o semnezi și o duci la oficiul fitosanitar</li></ul></div>
+  </div>
+  <h2 data-for="camp">Ferma o descrii o dată. Apoi doar vorbești.</h2>
+  <div class="two" data-for="camp">
     <div><h3>O singură dată</h3><ul><li>Parcelele și suprafața lor</li><li>Cultura de pe fiecare parcelă</li><li>Produsele pe care le folosești, cu numărul de autorizație de pe etichetă</li></ul></div>
     <div><h3>La fiecare stropire</h3><ul><li>Ce produs ai dat</li><li>Câți litri sau câte kilograme la hectar</li><li>Pe ce parcelă și când</li></ul></div>
     <div><h3>La control</h3><ul><li>Un tabel cu toate tratamentele, în ordine</li><li>Fișier pentru calculator și variantă de tipărit</li><li>Fiecare rând, confirmat de tine</li></ul></div>
@@ -145,8 +175,14 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Ce știm sigur despre registrul electronic</h2>
-  <div class="two">
+  <h2 data-for="solar">Fără registru, nu primești ajutorul pentru solar</h2>
+  <div class="two" data-for="solar">
+    <div><h3>E condiție în lege</h3><p>Hotărârea 325/2025, articolul 5, cere registrul tratamentelor completat de când ai înființat cultura și avizat de oficiul fitosanitar. <a href="https://static.anaf.ro/static/10/Anaf/legislatie/HG_325_2025.pdf">Vezi hotărârea</a></p></div>
+    <div><h3>Cererea: 2 februarie - 15 aprilie</h3><p>Ajutorul este de 1,5 euro pe metrul pătrat, de la 1.000 de metri pătrați în sus.</p></div>
+    <div><h3>Registrul: până pe 24 octombrie</h3><p>Duci la direcția agricolă copia registrului, completat la zi și avizat.</p></div>
+  </div>
+  <h2 data-for="camp">Ce știm sigur despre registrul electronic</h2>
+  <div class="two" data-for="camp">
     <div><h3>Europa îl cere electronic</h3><p>Regulamentul UE 2023/564 cere utilizatorilor profesioniști o evidență electronică, pe care calculatorul o poate citi. <a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32023R0564">Vezi regulamentul</a></p></div>
     <div><h3>Termenul anunțat: 1 ianuarie 2027</h3><p>L-a anunțat Autoritatea Națională Fitosanitară în septembrie 2025. <a href="https://agrointel.ro/339391/romeo-soldea-anf-fermierii-perioada-de-gratie-de-un-an-pentru-trecerea-la-registrul-electronic-al-tratamentelor">Vezi anunțul</a></p></div>
     <div><h3>Legea română acceptă încă hârtia</h3><p>OUG 53/2025, la articolul 50, vorbește de registru „în format scriptic sau electronic”. <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/302716">Vezi ordonanța</a></p></div>
@@ -162,13 +198,13 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 .wa{background:#0c7a3d;color:#fff;font-size:22px;font-weight:600;text-decoration:none;text-align:center;padding:20px;border-radius:40px}
 </style>
 <section class="band join" id="inscriere"><div class="in">
-  <div><h2>Căutăm primii 20 de fermieri</h2>
+  <div><h2 data-for="camp">Căutăm primii 20 de fermieri</h2><h2 data-for="solar">Căutăm primii 20 de legumicultori</h2>
     <p style="margin-top:14px">Aplicația nu e gata. O construim doar dacă vă folosește cu adevărat.</p>
     <p class="price">39 lei</p><p>pe lună, prețul la care ne gândim. Nu plătești nimic acum.</p></div>
   <div class="ask">
     <h3>Ți-ar folosi?</h3>
-    <p>Scrie-ne pe WhatsApp, în cuvintele tale. Spune-ne câte hectare lucrezi și ce ți-a plăcut sau nu.</p>
-    <a class="wa" href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-ne pe WhatsApp</a>
+    <p data-for="camp">Scrie-ne pe WhatsApp, în cuvintele tale. Spune-ne câte hectare lucrezi și ce ți-a plăcut sau nu.</p><p data-for="solar">Scrie-ne pe WhatsApp, în cuvintele tale. Spune-ne câți metri de solar ai și ce ți-a plăcut sau nu.</p>
+    <a class="wa" data-for="camp" href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-ne pe WhatsApp</a><a class="wa" data-for="solar" href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20pentru%20solar%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-ne pe WhatsApp</a>
     <p class="small">0747 460 037, VIVADAR DIGITAL. Folosim mesajul doar ca să-ți răspundem și îl ștergem la cerere.</p>
   </div>
 </div></section>
@@ -181,212 +217,23 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <section class="band"><div class="in">
   <h2 style="margin-bottom:16px">Întrebări firești</h2>
   <details open><summary>Îmi spune ce să stropesc?</summary><p>Nu. Notează doar ce ai făcut. Produsul și doza le alegi tu, după etichetă și specialist.</p></details>
+  <details open data-for="solar"><summary>Foaia printată e bună la dosar?</summary><p>Are coloanele din modelul oficial, dar completezi de mână ce nu ai spus: doza de pe etichetă, data recoltării și documentul de vânzare. O semnezi, apoi o avizează oficiul fitosanitar. Întreabă întâi la oficiu dacă primește foaia scoasă de pe telefon.</p></details>
   <details open><summary>Dacă înțelege greșit?</summary><p>Nimic nu intră în registru până nu confirmi. Dacă ceva nu e bine, spui ce să schimbe.</p></details>
   <details><summary>Trimite datele și în portalul statului?</summary><p>Încă nu știm dacă se poate automat. Verificăm înainte să promitem ceva. Până atunci, primești registrul ca fișier.</p></details>
   <details><summary>Merge fără semnal?</summary><p>Vocalul se înregistrează pe telefon și pleacă atunci când revine semnalul, ca orice mesaj.</p></details>
 </div></section>
 <footer class="band" style="padding-block:28px"><div class="in"><b>Caietul Vorbit</b><span>Un proiect VIVADAR DIGITAL, București</span><span>vivadardigital@gmail.com</span></div></footer>
 
-<script>
-{
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let fl='';for(let i=0;i<150;i++){const x=(i*83)%1200,y=258+(i*37)%70;fl+=`<circle cx="${x}" cy="${y}" r="${3+y/90}"/>`}$('fl').innerHTML=fl;
+<div id="sheet" role="dialog" aria-label="Foaia de printat" hidden>
+  <div class="top2"><h2>Foaia de printat</h2><p id="shint"></p>
+    <div class="who"><label>Numele tău<input id="w0" autocomplete="name"></label><label>Comuna și județul<input id="w1" autocomplete="off"></label><label>Ferma sau adresa<input id="w2" autocomplete="off"></label></div>
+    <p class="small">Datele rămân doar pe telefonul tău.</p>
+    <div class="acts"><button type="button" class="main" id="doprint">Printează sau salvează PDF</button><button type="button" id="closes">Înapoi la caiet</button></div>
+    <p id="pmsg" role="status"></p></div>
+  <p class="small" style="max-width:1120px;margin:0 auto 8px" id="drag">Trage foaia cu degetul spre stânga, ca s-o vezi toată.</p>
+  <div class="scroll" tabindex="0" aria-label="Previzualizarea foii"><div class="paper" id="paper"></div></div>
+</div>
 
-const TY={erbicid:'Erbicid',fungicid:'Fungicid',insecticid:'Insecticid',acaricid:'Acaricid'};
-const CU=[['porumb','Porumb'],['grau(?!nt)|griu','Grâu'],['rapit','Rapiță'],['floarea|floare','Floarea-soarelui'],['orzoaic','Orzoaică'],['orz','Orz'],['ovaz','Ovăz'],['secar','Secară'],['triticale','Triticale'],['sorg','Sorg'],['soia|soie','Soia'],['mazare|mazarea','Mazăre'],['fasole','Fasole'],['lucern','Lucernă'],['cartof','Cartofi'],['sfecl','Sfeclă'],['vita(?=$| de)|vie$|via$|vii$|viile|vitei|struguri','Viță-de-vie'],['livad|livez','Livadă'],['meri$|merii|marul$','Meri'],['pruni','Pruni'],['ciresi','Cireși'],['visini','Vișini'],['peri$|perii','Peri'],['piersic','Piersici'],['caisi','Caiși'],['nuci$|nucii','Nuci'],['rosii|tomate','Roșii'],['ardei','Ardei'],['castravet','Castraveți'],['ceapa|cepei','Ceapă'],['usturoi','Usturoi'],['varza|verzei','Varză'],['morcov','Morcovi'],['vinete','Vinete'],['pepen','Pepeni'],['capsun','Căpșuni'],['pajist|faneat|pasune','Pajiște']].map(([r,n])=>[new RegExp('^(?:'+r+')'),n]);
-const cultOf=w=>(CU.find(c=>c[0].test(w))||[])[1];
-const Q={prod:'Ce produs ai folosit?',nume:'Cum se numește? Uită-te pe bidon.',doza:'Cât ai dat la hectar?',unit:'Litri sau kilograme?',total:'La hectar sau în total?',cult:'Ce cultură ai stropit?',ha:'Pe câte hectare?',parc:'Pe ce parcelă ai stropit?',data:'Când ai stropit?',fix:'Ce schimbăm?'};
-const fmt=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:2});
-const dstr=d=>d.toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
-const day=k=>{const d=new Date();d.setDate(d.getDate()-k);return dstr(d)};
-const N='(\\d+(?:\\.\\d+)?)',U='(?:de )?(litri|litru|l|kilograme|kilogram|kile|kil|kg|grame|gram|g|mililitri|mililitru|ml)\\b',HA='(?:hectare|hectarele|hectar|hectarul|ha)\\b';
-const unit=u=>/^l/.test(u)?'l':/^k/.test(u)?'kg':/^m/.test(u)?'ml':'g';
-const uname=(q,u)=>fmt(q)+' '+(u==='l'?(q===1?'litru':'litri'):u);
-const cap=s=>s.replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/ De (?=\S)/g,' de ');
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-/* pune inapoi diacriticele asa cum le-a auzit telefonul */
-let DIA={};const learn=raw=>{DIA={};for(const w of raw.toLowerCase().split(/[^\p{L}]+/u))if(w)DIA[norm(w)]=w};const dia=s=>s.replace(/[a-z]+/g,w=>DIA[w]||w);
-
-const W1={zero:0,unu:1,una:1,doi:2,doua:2,trei:3,patru:4,cinci:5,sase:6,sapte:7,opt:8,noua:9,zece:10,unsprezece:11,doisprezece:12,douasprezece:12,treisprezece:13,paisprezece:14,cincisprezece:15,saisprezece:16,saptesprezece:17,optsprezece:18,nouasprezece:19},W10={douazeci:20,treizeci:30,patruzeci:40,cincizeci:50,saizeci:60,saptezeci:70,optzeci:80,nouazeci:90};
-function nums(t){
-  t=t.replace(/\b(?:un|o)(?= (?:suta|litru|hectar|kil|kg|jumat|gram|mililitru|sfert))/g,'unu');
-  const a=t.split(' '),r=[];
-  for(let i=0;i<a.length;){
-    let v=null,j=i;const w=()=>a[j];
-    if((w() in W1)&&/^sut[ae]$/.test(a[j+1]||'')){v=W1[w()]*100;j+=2}
-    else if(w()==='suta'){v=100;j++}
-    if(w() in W10){v=(v||0)+W10[w()];j++;if(w()==='si'&&W1[a[j+1]]<10&&a[j+1]!=='zero'){v+=W1[a[j+1]];j+=2}}
-    else if(w() in W1){v=(v||0)+W1[w()];j++}
-    if(v===null){r.push(a[i++]);continue}
-    r.push(v);i=j;
-  }
-  return r.join(' ').replace(/(\d+) (?:virgula|punct) (\d+)/g,'$1.$2').replace(/(\d+) si (?:1 )?(?:jumatate|jumate)\b/g,(m,n)=>+n+.5)
-    .replace(new RegExp(N+' ((?:de )?(?:litri|litru|l|kilograme|kilogram|kile|kil|kg|hectare|hectar|ha)) (?:si )?(?:1 )?(?:jumatate|jumate)\\b(?! de)','g'),(m,n,u)=>(+n+.5)+' '+u)
-    .replace(/\b(?:1 )?(?:jumatate|jumate|juma) (?:de )?/g,'0.5 ').replace(/\b(?:1 )?sfert (?:de )?/g,'0.25 ');
-}
-const STOP=new Set('pe la in azi ieri alaltaieri astazi cu am si de pentru dimineata aseara seara contra impotriva din ora acum ca sa parcela sola tarlaua lotul stropit dat hectar hectare'.split(' '));
-const DROP=new Set('1 niste un o solutie solutia substanta produs produsul produsului numele cheama numeste se este e ala asta cu am folosit dat pus aplicat erbicid erbicidul fungicid fungicidul insecticid insecticidul acaricid acaricidul ceva de cred'.split(' '));
-const VB=new Set('a au e era m mi apoi dupa mai nu gata asta aia atat'.split(' '));
-function nameIn(s){
-  const W=s.trim().split(/\s+/),o=[];let i=0,rest='';
-  for(;i<W.length;i++){const w=W[i];
-    if(!o.length&&DROP.has(w))continue;
-    if(w==='de'&&o.length){const x=W[i+1]||'';if(!/^[a-z]{3}/.test(x)||STOP.has(x)||(cultOf(x)&&!/^(ulei|extract|zeama)/.test(o[0])))break;o.push(w,x);i++;continue}
-    if(w==='si'&&o.length&&!VB.has(W[i+1])){rest=nameIn(W.slice(i+1).join(' '));break}
-    if(!w||w==='|'||STOP.has(w)||cultOf(w))break;
-    o.push(w);if(o.length>=5)break}
-  const n=o.join(' ');if(!/[a-z]{3}/.test(n))return'';
-  return cap(dia(n)).replace(/\b(sg|ec|wg|sc|od|wp|sl)\b/gi,x=>x.toUpperCase())+(rest?' + '+rest:'')
-}
-function parse(raw,ask){
-  learn(raw);
-  let t=' '+raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[,.](\d)/g,'$1.$2').replace(/[^a-z0-9.,\/ ]/g,' ').replace(/[,;]|\.(?!\d)/g,' | ').replace(/(\d)([a-z])/g,'$1 $2').replace(/\s+/g,' ').trim()+' ';
-  t=nums(t.trim());const all=t,o={};let m;
-  o.skip=/\bnu (?:mai )?(?:stiu|conteaza|retin|tin minte)\b|\bsari\b|\bfara nume\b/.test(t);
-  o.yes=/^(?:da|corect|e corect|e bine|este bine|asa e|ok|okay|gata|salveaza|exact|perfect|bine)\b/.test(t);o.no=!o.skip&&/^(?:nu|gresit|nu e|stai)\b/.test(t);
-  const eat=(re,f)=>{const x=t.match(re);if(!x)return false;if(f(x)===false)return false;t=t.slice(0,x.index)+' | '+(x.mid||'')+' | '+t.slice(x.index+x[0].length);return true};
-  // zi si ora
-  const MO=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'],WD=['duminica','luni','marti','miercuri','joi','vineri','sambata'];
-  eat(new RegExp('(?:pe |in )?\\b(\\d{1,2}) ('+MO.join('|')+')\\b'),x=>{if(+x[1]<1||+x[1]>31)return false;const n=new Date(),d=new Date(n.getFullYear(),MO.indexOf(x[2]),+x[1]);if(d>n)d.setFullYear(n.getFullYear()-1);o.data=dstr(d)})
-  ||eat(/\bacum (\d{1,2}) (?:de )?zile\b/,x=>{o.data=day(+x[1])})||eat(/\balaltaieri\b/,()=>{o.data=day(2)})||eat(/\b(?:ieri|aseara)(?: dimineata| seara)?\b/,()=>{o.data=day(1)})||eat(/\b(?:azi|astazi|acum)(?: dimineata)?\b/,()=>{o.data=day(0)})
-  ||eat(new RegExp('\\b('+WD.join('|')+')\\b'),x=>{const k=(new Date().getDay()-WD.indexOf(x[1])+7)%7||7;o.data=day(k)});
-  eat(/(?:la |pe la )?\bora (\d{1,2})(?:[:. ](\d{2}))?\b/,x=>{if(+x[1]>23||+(x[2]||0)>59)return false;o.ora=x[1].padStart(2,'0')+':'+(x[2]||'00')})||eat(/\bla (\d{1,2}) (?:dimineata|seara)\b/,x=>{const h=+x[1]+(/seara/.test(x[0])&&+x[1]<12?12:0);if(h<24)o.ora=String(h).padStart(2,'0')+':00'});
-  // parcela
-  eat(/\b(?:parcela|sola|tarlaua|tarla|lotul)(?: (?:numarul|numaru|nr) ?| )(\d+)\b/,x=>{o.parc='Parcela '+x[1]})||eat(/\b(?:parcela|sola|tarlaua|lotul) ([a-z ]{3,30}?)(?= \||$| cu | am | \d)/,x=>{o.parc='Parcela '+dia(x[1].trim())});
-  // cantitate
-  const amt=(q,u,per)=>{if(!(+q>0))return false;o.q=+q;o.u=unit(u);o.per=per};
-  eat(new RegExp(N+' '+U+'([a-z ]{0,30}?) (?:la|in) '+N+' (?:de )?(?:litri|litru|l) (?:de )?apa\\b'),x=>{if(amt(x[1],x[2],'apa')===false)return false;o.apa=+x[4];x.mid=x[3]});
-  eat(new RegExp('(?:cu |in |la )?'+N+' (?:de )?(?:litri|litru|l) (?:de )?apa(?: (?:la|pe) (?:1 )?'+HA+')?'),()=>{});
-  if(!o.per)eat(new RegExp(N+' '+U+'((?: [a-z0-9]+){0,5}?) ?(?:la|pe|\\/|pentru) ?(?:1 |fiecare )?(?:hectar|ha)\\b'),x=>{if(/ (?:la|pe) /.test(x[3]+' '))return false;x.mid=x[3];return amt(x[1],x[2],'ha')})
-   ||eat(new RegExp('(?:la|pe) (?:1 )?(?:hectar|ha)\\b([a-z ]{0,16}?) '+N+' '+U),x=>amt(x[2],x[3],'ha'))
-   ||eat(new RegExp(N+' '+U+'((?: [a-z0-9]+){0,5}?) (?:la|pe|pentru) (?:toate )?(?:cele |alea )?'+N+' (?:de )?'+HA),x=>{x.mid=x[3];o.ha=+x[4];return amt(x[1],x[2],'total')})
-   ||eat(new RegExp(N+' '+U),x=>amt(x[1],x[2],ask==='doza'?'ha':/\b(?:in|cu) total|in tot\b/.test(all)?'total':''));
-  if(!o.q&&ask==='doza'&&(m=t.match(new RegExp('^'+N+'$'))))o.bare=+m[1];
-  if(ask==='unit'&&(m=all.match(/\b(litri|litru|kilograme|kilogram|kile|kg|grame|mililitri|ml)\b/))&&!o.q)o.unit=unit(m[1]);
-  if(ask==='total'&&!o.q)o.which=/total|\btot\b|toat/.test(all)?'total':/hectar/.test(all)?'ha':'';
-  // suprafata
-  eat(new RegExp(N+' (?:de )?'+HA),x=>{if(!(+x[1]>0))return false;o.ha=+x[1]})||eat(new RegExp(N+' (?:de )?ari\\b'),x=>{o.ha=+x[1]/100})||eat(/\b(?:un|1) hectar\b/,()=>{o.ha=1});
-  if(!o.ha&&ask==='ha'&&(m=t.match(new RegExp(N))))o.ha=+m[1]||undefined;
-  // cultura
-  t=t.replace(/\b((?:ulei|extract)(?:ul)? de) [a-z]+/g,(m,a)=>{o.oil=m;return a+' #'});
-  for(const w of t.split(/\s+/)){const c=cultOf(w);if(c&&(!o.cult||o.no))o.cult=c}
-  // produs
-  if(o.oil){t=t.replace(/\b(?:ulei|extract)(?:ul)? de #/,o.oil);delete o.oil}
-  for(const k in TY)if(all.includes(k))o.tip=TY[k];
-  if(ask!=='parc'&&ask!=='cult'){
-    const P=[/\bde nume ([^|]+)/,/\b(?:erbicid|fungicid|insecticid|acaricid)(?:ul|ului)? ([^|]+)/,/\bcu ([^|]+)/,/\|\s*de ([a-z][^|]*)/,/\bam (?:mai )?(?:dat|pus|folosit|aplicat|bagat)(?: cu)? ([^|]+)/];
-    for(const re of P){for(const x of t.matchAll(new RegExp(re.source,'g'))){const n=nameIn(x[1]);if(n){o.nume=n;break}}if(o.nume)break}
-  }
-  if(!o.nume&&o.q&&(!ask||ask==='prod')&&(m=t.match(/^([a-z][^|]*)/))&&!/^(?:buna|salut|pai|deci|cam|vreo|am|m|ma|da|nu|uite|asculta|zi|noroc|alo|eu|noi|scrie|noteaza|trece|pune)\b/.test(t))o.nume=nameIn(m[1]);
-  for(const k of Object.keys(o))if(o[k]===undefined||o[k]==='')delete o[k];
-  return o;
-}
-const has=o=>['nume','tip','q','bare','unit','which','cult','ha','parc','data','ora'].some(k=>k in o);
-/* un pas de discutie: primeste ciorna, intrebarea curenta si textul; intoarce ce raspunde */
-function step(d,ask,raw){
-  const o=parse(raw,ask),clean=raw.replace(/[.!?]+$/,'').trim();
-  if(d&&ask==='ok'&&o.yes&&!has(o))return{save:d};
-  if(d&&o.no&&(!has(o)))return{d,ask:'fix'};
-  d={...(d||{data:day(0)})};
-  if(o.skip&&ask==='nume'){d.prod=(d.tip||'Produs')+' (nume nespus)'}
-  else if(o.skip&&ask==='prod'){d.tip=d.tip||'Produs';d.prod='Produs (nume nespus)'}
-  else if(o.skip&&ask==='parc')d.parc='parcelă nespusă';
-  else{
-    if(ask==='nume'||ask==='prod'){if(!o.nume&&!o.q&&!o.ha&&!o.cult&&!o.tip&&!o.data){const n=nameIn(norm(clean).replace(/[^a-z0-9 -]/g,' '));if(n&&!o.no&&!o.yes)o.nume=n}}
-    if(ask==='cult'&&!o.cult&&!has(o)&&!o.no&&!o.yes&&/\p{L}{3}/u.test(clean))o.cult=cap(clean.replace(/^(?:la|pe|de|un|o)\s+/i,'').slice(0,30));
-    if(ask==='parc'&&!/\d/.test(o.parc||'')&&!o.no&&!o.yes&&!o.q&&!o.data){const n=clean.replace(/^(?:pe\s+)?(?:parcela|sola|tarlaua|lotul)?\s*/i,'').slice(0,40),k=nums(norm(n)).replace(/^(?:numarul|numaru|nr) /,'');if(n){o.parc='Parcela '+(/^\d+$/.test(k)?k:n);delete o.cult;delete o.ha}}
-    if(d.q&&!d.per&&/^\s*(?:la|pe) hectar/i.test(raw))o.which='ha';
-    if(!has(o))return{d,ask:ask||'prod',miss:1};
-    if(o.tip)d.tip=o.tip;
-    if(o.nume)d.prod=o.nume+(d.tip&&d.tip!=='Produs'&&!o.nume.toLowerCase().includes(d.tip.toLowerCase())?` (${d.tip.toLowerCase()})`:'');
-    if('q'in o){d.q=o.q;d.u=o.u;d.per=o.per||'';d.apa=o.apa;delete d.bare}
-    if('bare'in o)d.bare=o.bare;
-    if(o.unit&&d.bare){d.q=d.bare;d.u=o.unit;d.per='ha';delete d.bare}
-    if(o.which)d.per=o.which;
-    else if(d.q&&!d.per&&/\b(?:la|pe) hectar/i.test(raw)&&!('q'in o))d.per='ha';
-    for(const k of['cult','ha','parc','data','ora'])if(o[k])d[k]=o[k];
-  }
-  return{d,ask:next(d)};
-}
-const next=d=>!d.prod?(d.tip?'nume':'prod'):d.bare?'unit':!d.q?'doza':!d.per?'total':!d.cult?'cult':!d.ha?'ha':!d.parc?'parc':'ok';
-function dose(d){if(!d.q||!d.per)return d.q?uname(d.q,d.u):'';if(d.per==='apa')return uname(d.q,d.u)+' la '+fmt(d.apa)+' litri de apă';if(d.per==='ha')return uname(d.q,d.u)+' la hectar';return uname(d.q,d.u)+' în total'+(d.ha?', adică '+uname(Math.round(d.q/d.ha*100)/100,d.u)+' la hectar':'')}
-
-const EX=['Am stropit 3 hectare de porumb cu Erbicid Lan, 2 litri la hectar, pe parcela 5','Am dat ieri la grâu fungicid','Am pus 10 litri de Erbicid Lan pe 5 hectare de rapiță'];
-let S={log:[],d:null,ask:'',rows:[],ex:0,form:{}};
-const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('caiet.'+k);localStorage.setItem('caiet.'+k,v)}catch{return null}};
-try{const v=JSON.parse(store('rows')||'[]');if(Array.isArray(v))S.rows=v.filter(x=>x&&x.prod&&x.doza&&x.cult&&Number.isFinite(x.ha)&&x.data).map(x=>({...x,parc:typeof x.parc==='number'?'Parcela '+x.parc:String(x.parc||'')}))}catch{}
-const HELLO='Bună! Ce ai stropit?';
-
-const say=(t,me,k)=>S.log.push({t,me,k});
-const HELP={prod:'Nu am înțeles. Spune numele produsului.',nume:'Nu am înțeles. Spune numele de pe bidon sau apasă „Nu știu”.',doza:'Nu am înțeles. Spune, de exemplu: 2 litri la hectar.',unit:'Nu am înțeles. Alege mai jos.',total:'Nu am înțeles. Alege mai jos.',cult:'Nu am înțeles. Spune, de exemplu: porumb.',ha:'Nu am înțeles. Spune un număr, de exemplu: 3 hectare.',parc:'Nu am înțeles. Spune parcela sau apasă „Nu știu”.',data:'Nu am înțeles. Spune, de exemplu: ieri.',ok:'Nu am înțeles. E bine ce am scris? Apasă DA sau NU.',fix:'Nu am înțeles. Alege mai jos ce schimbăm.'};
-function ask(k){S.ask=k;const d=S.d;say(k==='ok'?`Am înțeles așa:\n${d.prod}\n${dose(d)}\n${d.cult}, ${fmt(d.ha)} ${d.ha===1?'hectar':'hectare'}\n${cap1(d.parc)}\n${d.data}${d.ora?', ora '+d.ora:''}\n\nE bine?`:Q[k],0,k);draw(1)}
-const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
-function send(raw){
-  raw=raw.trim().slice(0,300);if(!raw)return;say(raw,1);
-  /* dupa salvare, „am zis ca...” sau „nu, ...” corecteaza ultimul rand scris */
-  if(!S.d&&S.rows[0]?.d&&/^(?:nu\b|n-am zis|gresit|ti-am (?:zis|spus)|(?:eu )?am (?:zis|spus))/.test(norm(raw))){S.d={...S.rows[0].d};S.ask='ok';S.edit=true}
-  const x=step(S.d,S.ask,raw);
-  if(x.save){const d=x.save;if(S.edit){S.rows.shift();S.edit=false}S.rows.unshift({d,prod:d.prod,doza:dose(d),parc:d.parc,cult:d.cult,ha:d.ha,data:d.data,ora:d.ora});S.d=null;S.ask='';say('Gata, am scris în caiet.\nDacă ceva e greșit, spune: „nu” sau „am zis că…”.',0,'gata');draw(1);return showBook(1)}
-  if(x.miss){say(S.ask?HELP[S.ask]:'Nu am înțeles. Spune, de exemplu: am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.',0,'nu');return draw(1)}
-  S.d=x.d;ask(x.ask);
-}
-const FIX={prod:['prod','tip'],doza:['q','u','per','apa','bare'],cult:['cult'],ha:['ha'],parc:['parc'],data:[]};
-const btn=(t,v,c='')=>`<button type="button" class="${c}" data-v="${v}">${t}</button>`;
-function draw(talk){
-  $('log').innerHTML=[{t:HELLO},...S.log].map(m=>`<div class="m${m.me?' me':''}">${esc(m.t)}</div>`).join('');
-  $('log').scrollTop=1e6;
-  const B={ok:()=>btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'),nume:()=>btn('Nu știu','Nu știu'),prod:()=>btn('Nu știu','Nu știu'),parc:()=>btn('Nu știu','Nu știu'),total:()=>btn('La hectar','La hectar')+btn('În total','În total'),unit:()=>['Litri','Mililitri','Kilograme','Grame'].map(x=>btn(x,x)).join(''),cult:()=>['Porumb','Grâu','Rapiță','Floarea-soarelui'].map(x=>btn(x,x)).join(''),data:()=>['Azi','Ieri','Alaltăieri'].map(x=>btn(x,x)).join(''),fix:()=>[['prod','Produsul'],['doza','Cantitatea'],['cult','Cultura'],['ha','Hectarele'],['parc','Parcela'],['data','Ziua']].map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('')};
-  $('try').innerHTML=B[S.ask]&&S.d?B[S.ask]():'';
-  $('try').style.display=$('try').innerHTML?'':'none';
-  const d=S.d,c=(l,v)=>`<dt>${l}</dt><dd class="${v?'':'no'}">${v?esc(v):'lipsește'}</dd>`;
-  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod||(d.tip?d.tip+' (care?)':''))+c('Cât',d.bare?fmt(d.bare)+' (ce?)':dose(d))+c('Cultură',d.cult)+c('Suprafață',d.ha&&fmt(d.ha)+(d.ha===1?' hectar':' hectare'))+c('Unde',d.parc)+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Caietul e gol. Apasă microfonul și spune ce ai stropit, apoi apasă DA.</p>';
-  $('rows').innerHTML=S.rows.map((r,i)=>`<div class="row"><div><b>${esc(r.prod)}, ${esc(r.doza)}</b><br>${esc(r.cult)}, ${fmt(r.ha)} ${r.ha===1?'hectar':'hectare'}${r.parc?', '+esc(r.parc):''}<br><span class="small">${esc(r.data)}${r.ora?', ora '+esc(r.ora):''}</span></div><button type="button" data-del="${i}" aria-label="Șterge rândul ${i+1}">Șterge</button></div>`).join('');
-  $('cnt').textContent=S.rows.length===1?'1 scris':S.rows.length+' scrise';
-  store('rows',JSON.stringify(S.rows));
-  $('open').querySelector('span').textContent=S.rows.length?`Vezi caietul (${S.rows.length})`:'Vezi caietul';
-  $('vb').textContent=voce?'Vocea: pornită':'Vocea: oprită';$('vb').setAttribute('aria-pressed',voce);
-  if(talk)speak(S.log.at(-1).k);
-}
-
-/* Voce: pe site propriu ascultă direct; în ferestre fără acces la microfon deschide tastatura. */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,voce=store('voce')!=='0';
-const status=t=>$('say').textContent=t;
-let au=null;
-function hush(){if(au){au.pause();au=null}}
-function speak(k){hush();if(!voce||!k)return;au=new Audio('voce/'+k+'.mp3');au.play().catch(()=>{})}
-function keyboard(voice){$('f').hidden=false;$('hint').innerHTML=voice?`Apasă în căsuța de mai jos, apoi pe microfonul mic ${document.querySelector('.mic').outerHTML} de pe tastatura telefonului și vorbește. La final, apasă Trimite.`:'Scrie cum ai vorbi, apoi apasă Trimite.';$('msg').focus()}
-function listen(){
-  if(rec){rec.stop();return}
-  if(!direct){status('Vorbește de la tastatură');keyboard(true);return}
-  hush();let got='',bad='';
-  rec=new SR();rec.lang='ro-RO';rec.interimResults=true;rec.maxAlternatives=4;
-  rec.onstart=()=>{$('mic').classList.add('on');status('Te ascult. Vorbește acum.')};
-  rec.onresult=e=>{const R=[...e.results];got=R.length===1&&R[0].isFinal?[...R[0]].map(a=>a.transcript).sort((a,b)=>Object.keys(parse(b,S.ask)).length-Object.keys(parse(a,S.ask)).length)[0]:R.map(r=>r[0].transcript).join(' ');status('„'+got+'”')};
-  rec.onerror=e=>bad=e.error;
-  rec.onend=()=>{rec=null;$('mic').classList.remove('on');
-    if(got.trim()){status('Apasă și vorbește');send(got)}
-    else if(/not-allowed|service|audio-capture|language|network/.test(bad)){direct=false;status('Microfonul e blocat aici. Folosește tastatura.');keyboard(true)}
-    else status('Nu am auzit nimic. Mai apasă o dată.')};
-  try{rec.start()}catch{rec=null;direct=false;keyboard(true)}
-}
-function showBook(fresh){$('caiet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('caiet').focus({preventScroll:true});if(fresh)$('rows').firstElementChild?.classList.add('fresh')}
-$('open').addEventListener('click',()=>showBook());
-$('back').addEventListener('click',()=>$('mic').scrollIntoView({behavior:'smooth',block:'center'}));
-$('vb').addEventListener('click',()=>{voce=!voce;store('voce',voce?'1':'0');hush();draw()});
-$('mic').addEventListener('click',listen);
-$('heromic').addEventListener('click',()=>{listen();$('demo').querySelector('.pad').scrollIntoView({block:'center'})});
-$('wr').addEventListener('click',()=>keyboard(false));
-$('ex').addEventListener('click',()=>{S.d=null;S.edit=false;S.ask='';send(EX[S.ex++%EX.length])});
-$('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){const k=b.dataset.k;for(const f of FIX[k])delete S.d[f];say(b.textContent,1);ask(k)}else send(b.dataset.v)});
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';$('msg').blur();if(v.trim()){$('f').hidden=true;status('Apasă și vorbește')}send(v)});
-$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.rows.splice(+b.dataset.del,1);if(S.edit&&+b.dataset.del===0)S.edit=false;$('note').textContent='Rând șters.';draw()}});
-$('reset').addEventListener('click',()=>{S={...S,edit:false,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
-$('copy').addEventListener('click',async()=>{
-  if(!S.rows.length){$('note').textContent='Caietul e gol. Apasă întâi DA la un rând.';return}
-  const t=[['Produs','Cantitate','Parcelă','Cultură','Suprafață (ha)','Data','Ora'],...S.rows.map(r=>[r.prod,r.doza,r.parc||'',r.cult,fmt(r.ha),r.data,r.ora||''])].map(r=>r.join('\t')).join('\n');
-  try{await navigator.clipboard.writeText(t);$('note').textContent='Copiat. Îl poți lipi într-un tabel.'}catch{$('note').textContent='Telefonul nu a permis copierea.'}});
-draw();
-}
-</script>
+<script src="app.js?v=22c41839"></script>
 </body>
 </html>
