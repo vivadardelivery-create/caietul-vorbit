@@ -94,6 +94,9 @@ button.main,.go{background:var(--btn);border-color:var(--btn);color:var(--btnink
 #f{display:grid;gap:10px;width:100%;text-align:start}#f[hidden]{display:none}#f>div{display:flex;gap:8px}
 #f p{font-size:18px}#f .mic{width:22px;height:22px;vertical-align:-5px}
 input,select{font:18px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:10px;min-height:54px;padding:8px 14px;width:100%}
+#open{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;font-size:21px;border-radius:16px;background:var(--field);border-color:var(--ink);color:light-dark(#0f2e1c,#ffe45c)}#open svg{width:30px;height:30px}
+#vb{border:0;background:transparent;color:inherit;font-size:17px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}.bar{align-items:center;min-height:56px}
+.fresh{animation:f 2.4s ease-out}@keyframes f{0%,60%{background:var(--field)}}#caiet:focus{outline:0}
 .link{border:0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
 .reg .body{padding:16px;display:grid;gap:14px;font-size:19px}
 dl{margin:0;display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr)}
@@ -106,24 +109,25 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
   <p style="margin-top:12px;font-size:20px">Spune, de exemplu: <b>„Am dat erbicid, 2 litri la hectar, pe parcela 5.”</b></p></div>
   <div class="demo">
     <div class="chat">
-      <div class="bar"><span>Vorbești cu caietul</span><span>probă</span></div>
+      <div class="bar"><span>Vorbești cu caietul</span><button type="button" id="vb" aria-pressed="true"></button></div>
       <div id="log" aria-live="polite"></div>
       <div class="pad">
         <div id="try"></div>
         <button type="button" id="mic" aria-label="Apasă și vorbește"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
         <div id="say" role="status">Apasă și vorbește</div>
         <form id="f" hidden><p id="hint"></p><div><input id="msg" autocomplete="off" lang="ro" enterkeyhint="send" aria-label="Ce ai stropit"><button class="main">Trimite</button></div></form>
+        <button type="button" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM9 3v18M12 8h4M12 12h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
         <div class="acts" style="justify-content:center"><button type="button" class="link" id="ex">Arată-mi un exemplu</button><button type="button" class="link" id="wr">Vreau să scriu</button></div>
       </div>
     </div>
-    <div class="reg">
+    <div class="reg" id="caiet" tabindex="-1">
       <div class="bar"><span>Caietul tău</span><span id="cnt"></span></div>
       <div class="body"><div id="draft"></div><div id="rows" style="display:grid;gap:10px"></div>
-      <div class="acts"><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
+      <div class="acts"><button id="back" type="button" class="main">Mai notez o stropire</button><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
       <p class="small" id="note" role="status"></p></div>
     </div>
   </div>
-  <p class="small">Este o probă. Ferma, parcelele și numerele de autorizație sunt inventate, iar proba înțelege doar propoziții simple. Nu este o recomandare de tratament. Pe unele telefoane, vocea este transformată în text de serviciul browserului sau al tastaturii.</p>
+  <p class="small">Este o probă. Ferma, parcelele și numerele de autorizație sunt inventate, iar proba înțelege doar propoziții simple. Ce notezi rămâne doar pe telefonul tău și se poate pierde dacă ștergi datele browserului. Nu este o recomandare de tratament. Vocea care răspunde este generată de calculator. Pe unele telefoane, ce spui este transformat în text de serviciul browserului sau al tastaturii.</p>
 </div></section>
 
 <style>
@@ -196,6 +200,8 @@ const Q={prod:'Ce produs ai folosit?',doza:'Cât ai dat la hectar?',parc:'Pe ce 
 const fmt=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:2});
 const day=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'})};
 let S={log:[],d:null,ask:'',rows:[],ex:0,form:{}};
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('caiet.'+k);localStorage.setItem('caiet.'+k,v)}catch{return null}};
+try{const v=JSON.parse(store('rows')||'[]');if(Array.isArray(v))S.rows=v.filter(x=>x&&x.prod&&x.doza&&x.cult&&Number.isFinite(x.ha)&&x.data)}catch{}
 const HELLO='Bună! Ce ai stropit?';
 
 function parse(raw){
@@ -220,7 +226,7 @@ function send(raw){
   const o=parse(raw),KS=['prod','doza','parc','ha','data','ora'];
   if(S.ask==='prod'&&!o.prod&&!o.no&&!o.yes&&!KS.some(k=>k in o))o.prod=raw.replace(/[.!?]+$/,'').slice(0,40);
   const has=KS.some(k=>k in o);
-  if(S.d&&S.ask==='ok'&&o.yes&&!has){S.rows.unshift(S.d);S.d=null;S.ask='';say('Gata, am scris în caiet.');return draw(1)}
+  if(S.d&&S.ask==='ok'&&o.yes&&!has){S.rows.unshift(S.d);S.d=null;S.ask='';say('Gata, am scris în caiet.');draw(1);return showBook(1)}
   if(!has&&o.no&&S.d){S.ask='fix';say(Q.fix);return draw(1)}
   if(!has){say(S.ask==='doza'?'Nu am înțeles. Spune, de exemplu: 2 litri la hectar.':S.ask==='parc'?'Nu am înțeles. Alege parcela de mai jos.':'Nu am înțeles. Spune, de exemplu: am dat erbicid, 2 litri la hectar, pe parcela 5.');return draw(1)}
   const d=S.d||{data:day(0)};let warn='';
@@ -239,31 +245,41 @@ function draw(talk){
   $('try').innerHTML=S.ask==='ok'?btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'):S.ask==='parc'?Object.entries(PARC).map(([n,p])=>btn(`Parcela ${n}, ${p.c}`,'Parcela '+n)).join(''):S.ask==='data'?btn('Azi','Azi')+btn('Ieri','Ieri')+btn('Alaltăieri','Alaltăieri'):S.ask==='fix'?['prod:Produsul','doza:Cantitatea','parc:Parcela','data:Ziua'].map(x=>`<button type="button" data-k="${x.split(':')[0]}">${x.split(':')[1]}</button>`).join(''):'';
   $('try').style.display=$('try').innerHTML?'':'none';
   const d=S.d,c=(l,v)=>`<dt>${l}</dt><dd class="${v?'':'no'}">${v?esc(v):'lipsește'}</dd>`;
-  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod)+c('Cât',d.doza)+c('Unde',d.parc&&`Parcela ${d.parc}, ${d.cult}`)+c('Suprafață',d.ha&&fmt(d.ha)+' hectare')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Aici se scrie singur ce spui.</p>';
+  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod)+c('Cât',d.doza)+c('Unde',d.parc&&`Parcela ${d.parc}, ${d.cult}`)+c('Suprafață',d.ha&&fmt(d.ha)+' hectare')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Caietul e gol. Apasă microfonul și spune ce ai stropit, apoi apasă DA.</p>';
   $('rows').innerHTML=S.rows.map((r,i)=>`<div class="row"><div><b>${esc(r.prod)}, ${esc(r.doza)}</b><br>Parcela ${r.parc}, ${esc(r.cult)}, ${fmt(r.ha)} hectare<br><span class="small">${esc(r.data)}${r.ora?', ora '+esc(r.ora):''}</span></div><button type="button" data-del="${i}" aria-label="Șterge rândul ${i+1}">Șterge</button></div>`).join('');
   $('cnt').textContent=S.rows.length===1?'1 scris':S.rows.length+' scrise';
+  store('rows',JSON.stringify(S.rows));
+  $('open').querySelector('span').textContent=S.rows.length?`Vezi caietul (${S.rows.length})`:'Vezi caietul';
+  $('vb').textContent=voce?'Vocea: pornită':'Vocea: oprită';$('vb').setAttribute('aria-pressed',voce);
   if(talk)speak(S.log.at(-1).t);
 }
 
 /* Voce: pe site propriu ascultă direct; în ferestre fără acces la microfon deschide tastatura. */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,spoke=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,voce=store('voce')!=='0';
 const status=t=>$('say').textContent=t;
-function speak(t){const y=window.speechSynthesis,v=spoke&&y?.getVoices().find(v=>/^ro/i.test(v.lang));if(!v)return;y.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\n+/g,'. '));u.voice=v;u.lang=v.lang;y.speak(u)}
+let au=null;
+const clip=t=>/^Am înțeles/.test(t)||/E bine\?$/.test(t)?'ok':/^Nu am înțeles/.test(t)?'nu':/^Nu ai parcela/.test(t)?'noparc':/^Gata/.test(t)?'gata':(Object.entries(Q).find(q=>t.endsWith(q[1]))||[])[0];
+function hush(){if(au){au.pause();au=null}}
+function speak(t){hush();const k=voce&&clip(t);if(!k)return;au=new Audio('voce/'+k+'.mp3');au.play().catch(()=>{})}
 function keyboard(voice){$('f').hidden=false;$('hint').innerHTML=voice?`Apasă în căsuța de mai jos, apoi pe microfonul mic ${document.querySelector('.mic').outerHTML} de pe tastatura telefonului și vorbește. La final, apasă Trimite.`:'Scrie cum ai vorbi, apoi apasă Trimite.';$('msg').focus()}
 function listen(){
   if(rec){rec.stop();return}
   if(!direct){status('Vorbește de la tastatură');keyboard(true);return}
-  window.speechSynthesis?.cancel();let got='',bad='';
+  hush();let got='',bad='';
   rec=new SR();rec.lang='ro-RO';rec.interimResults=true;
   rec.onstart=()=>{$('mic').classList.add('on');status('Te ascult. Vorbește acum.')};
   rec.onresult=e=>{got=[...e.results].map(r=>r[0].transcript).join(' ');status('„'+got+'”')};
   rec.onerror=e=>bad=e.error;
   rec.onend=()=>{rec=null;$('mic').classList.remove('on');
-    if(got.trim()){spoke=true;status('Apasă și vorbește');send(got)}
+    if(got.trim()){status('Apasă și vorbește');send(got)}
     else if(/not-allowed|service|audio-capture|language|network/.test(bad)){direct=false;status('Microfonul e blocat aici. Folosește tastatura.');keyboard(true)}
     else status('Nu am auzit nimic. Mai apasă o dată.')};
   try{rec.start()}catch{rec=null;direct=false;keyboard(true)}
 }
+function showBook(fresh){$('caiet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('caiet').focus({preventScroll:true});if(fresh)$('rows').firstElementChild?.classList.add('fresh')}
+$('open').addEventListener('click',()=>showBook());
+$('back').addEventListener('click',()=>$('mic').scrollIntoView({behavior:'smooth',block:'center'}));
+$('vb').addEventListener('click',()=>{voce=!voce;store('voce',voce?'1':'0');hush();draw()});
 $('mic').addEventListener('click',listen);
 $('heromic').addEventListener('click',()=>{listen();$('demo').querySelector('.pad').scrollIntoView({block:'center'})});
 $('wr').addEventListener('click',()=>keyboard(false));
