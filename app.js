@@ -189,7 +189,7 @@ function draw(talk){
   const sl=!!S.d?.s,L=a=>a.map(x=>btn(x,x)).join('');
   const B={ok:()=>btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'),nume:()=>btn('Nu știu','Nu știu'),prod:()=>btn('Nu știu','Nu știu'),parc:()=>(sl?btn('Am doar unul','Am doar unul'):'')+btn('Nu știu','Nu știu'),agent:()=>L(['Mană','Făinare','Păianjen','Musculiță albă','Tuta','Afide','Nu știu']),pompa:()=>L(['10 litri','12 litri','16 litri','20 litri','Nu știu']),sol:()=>btn('Nu știu','Nu știu'),total:()=>sl?L(['În total','La pompă','La hectar']):btn('La hectar','La hectar')+btn('În total','În total'),unit:()=>['Litri','Mililitri','Kilograme','Grame'].map(x=>btn(x,x)).join(''),cult:()=>sl?L(['Roșii','Castraveți','Ardei','Vinete','Salată']):['Porumb','Grâu','Rapiță','Floarea-soarelui'].map(x=>btn(x,x)).join(''),data:()=>['Azi','Ieri','Alaltăieri'].map(x=>btn(x,x)).join(''),fix:()=>[['prod','Produsul'],['doza','Cantitatea'],['cult','Cultura'],['ha',sl?'Metrii':'Hectarele'],['parc',sl?'Solarul':'Parcela'],...(sl?[['agent','Pentru ce']]:[]),['data','Ziua']].map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('')};
   $('try').innerHTML=!MOD&&!S.d?'<button type="button" class="pick" data-mode="camp">Câmp</button><button type="button" class="pick" data-mode="solar">Solar</button>':B[S.ask]&&S.d?B[S.ask]():'';
-  document.body.dataset.m=MOD||'camp';$('modes').hidden=!MOD;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===MOD);
+  document.body.dataset.m=MOD||'camp';escSync();$('modes').hidden=!MOD;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===MOD);
   $('try').style.display=$('try').innerHTML?'':'none';
   const d=S.d,c=(l,v)=>`<dt>${l}</dt><dd class="${v?'':'no'}">${v?esc(v):'lipsește'}</dd>`;
   $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod||(d.tip?d.tip+' (care?)':''))+c('Cât',d.bare?fmt(d.bare)+' (ce?)':dose(d))+c('Cultură',d.cult)+c('Suprafață',d.ha&&area(d.ha,d.s))+c('Unde',d.parc)+(d.s||d.ag?c('Pentru',d.ag==='-'?'nespus':d.ag):'')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Caietul e gol. Apasă microfonul și spune ce ai stropit, apoi apasă DA.</p>';
@@ -205,10 +205,21 @@ function draw(talk){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,voce=store('voce')!=='0';
 /* Ferestrele din Facebook, Instagram, TikTok nu dau mereu voie la microfon: trimitem omul in browser. */
 const INAPP=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview/.test(navigator.userAgent);
-if(INAPP){$('inapp').hidden=false;const url=()=>location.host+location.pathname+'?'+(MOD||'');
-  if(/Android/.test(navigator.userAgent))$('chrome').addEventListener('click',()=>{$('chrome').href='intent://'+url()+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+url())+';end'});
-  else{$('chrome').hidden=true;$('inapp').querySelector('p').textContent='Ca să meargă microfonul, apasă cele trei puncte și alege „Deschide în browser”.'}
-  if($('chrome').hidden===false)$('chrome').href='#'}
+/* Aici recunoasterea vocii nu exista: microfonul devine un link adevarat, apasat de om, care deschide Chrome. */
+const DROID=/Android/.test(navigator.userAgent),ESC=INAPP||(!SR&&DROID&&!window.claude);
+const escUrl=()=>location.host+location.pathname+'?'+(MOD?MOD+'&':'')+'mic';
+const escHref=()=>'intent://'+escUrl()+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+escUrl())+';end';
+function escHelp(){hush();$('esc').hidden=false;$('esc').scrollIntoView({block:'center'})}
+function escSync(){if(!ESC)return;for(const a of document.querySelectorAll('a.esc,#chrome'))a.href=DROID?escHref():'#'}
+if(ESC){$('inapp').hidden=false;
+  for(const id of['mic','heromic']){const m=$(id),a=document.createElement('a');a.className='esc';a.setAttribute('aria-label','Deschide în Chrome ca să poți vorbi');m.parentNode.insertBefore(a,m);a.appendChild(m);m.tabIndex=-1;m.style.pointerEvents='none'}
+  $('say').textContent=DROID?'Apasă. Se deschide în Chrome și poți vorbi.':'Aici microfonul e blocat';
+  if(!DROID){$('chrome').hidden=true;$('inapp').querySelector('p').textContent='Ca să meargă microfonul, apasă cele trei puncte și alege „Deschide în browser”.'}
+  document.addEventListener('click',e=>{if(!e.target.closest('a.esc,#chrome'))return;if(!DROID){e.preventDefault();return escHelp()}
+    setTimeout(()=>{if(!document.hidden)escHelp()},1500)});
+  $('esckb').addEventListener('click',()=>{$('esc').hidden=true;status('Vorbește de la tastatură');keyboard(true)})}
+else if(/[?&]mic\b/.test(location.search))addEventListener('load',()=>setTimeout(()=>$('mic').scrollIntoView({block:'center'}),150));
+let mute=0;
 const status=t=>$('say').textContent=t;
 let au=null;
 function hush(){if(au){au.pause();au=null}}
@@ -223,8 +234,9 @@ function listen(){
   rec.onresult=e=>{const R=[...e.results];got=R.length===1&&R[0].isFinal?[...R[0]].map(a=>a.transcript).sort((a,b)=>Object.keys(parse(b,S.ask)).length-Object.keys(parse(a,S.ask)).length)[0]:R.map(r=>r[0].transcript).join(' ');status('„'+got+'”')};
   rec.onerror=e=>bad=e.error;
   rec.onend=()=>{rec=null;$('mic').classList.remove('on');
-    if(got.trim()){status('Apasă și vorbește');send(got)}
+    if(got.trim()){mute=0;status('Apasă și vorbește');send(got)}
     else if(/not-allowed|service|audio-capture|language|network/.test(bad)){direct=false;status('Microfonul e blocat aici. Folosește tastatura.');keyboard(true)}
+    else if(++mute>1){mute=0;status('Tot nu te aud. Încearcă de la tastatură.');keyboard(true)}
     else status('Nu am auzit nimic. Mai apasă o dată.')};
   try{rec.start()}catch{rec=null;direct=false;keyboard(true)}
 }
