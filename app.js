@@ -203,6 +203,12 @@ function draw(talk){
 
 /* Voce: pe site propriu ascultă direct; în ferestre fără acces la microfon deschide tastatura. */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!SR&&!window.claude&&location.protocol!=='file:',rec=null,voce=store('voce')!=='0';
+/* Ferestrele din Facebook, Instagram, TikTok nu dau mereu voie la microfon: trimitem omul in browser. */
+const INAPP=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview/.test(navigator.userAgent);
+if(INAPP){$('inapp').hidden=false;const url=()=>location.host+location.pathname+'?'+(MOD||'');
+  if(/Android/.test(navigator.userAgent))$('chrome').addEventListener('click',()=>{$('chrome').href='intent://'+url()+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+url())+';end'});
+  else{$('chrome').hidden=true;$('inapp').querySelector('p').textContent='Ca să meargă microfonul, apasă cele trei puncte și alege „Deschide în browser”.'}
+  if($('chrome').hidden===false)$('chrome').href='#'}
 const status=t=>$('say').textContent=t;
 let au=null;
 function hush(){if(au){au.pause();au=null}}
@@ -260,7 +266,7 @@ $('print').addEventListener('click',()=>{
 for(const i of[0,1,2])$('w'+i).addEventListener('input',()=>{store('cine',JSON.stringify([0,1,2].map(k=>$('w'+k).value)));sheet()});
 const closeSheet=()=>{$('sheet').hidden=true;document.body.classList.remove('print');document.body.style.overflow='';$('print').focus()};
 $('closes').addEventListener('click',closeSheet);$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('doprint').addEventListener('click',()=>{if(!window.print||/; wv\)|FBAN|FBAV|Instagram|musical_ly|BytedanceWebview/.test(navigator.userAgent)){$('pmsg').textContent='De aici telefonul nu poate printa. Apasă cele trei puncte de sus și alege „Deschide în Chrome”.';return}window.print()});
+$('doprint').addEventListener('click',()=>{if(!window.print||INAPP){$('pmsg').textContent='De aici telefonul nu poate printa. Apasă cele trei puncte de sus și alege „Deschide în Chrome”.';return}window.print()});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==MOD)setMode(b.dataset.mode)});
 draw();
 }

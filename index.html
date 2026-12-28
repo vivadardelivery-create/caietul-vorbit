@@ -35,6 +35,7 @@ body:not([data-m=solar]) [data-for=solar],body[data-m=solar] [data-for=camp]{dis
 <body>
 
 <style>
+#inapp{background:#0f2e1c;color:#fff;padding:16px max(5vw,16px);display:grid;gap:12px;justify-items:start}#inapp[hidden],#chrome[hidden]{display:none}#inapp p{font-size:19px;font-weight:600}#chrome{background:#0c7a3d;color:#fff;font-size:20px;font-weight:600;padding:16px 24px;border-radius:32px;text-decoration:none}
 .hero{background:var(--field);color:var(--fieldink);padding:18px 0 0;overflow:hidden}
 .hero .in{padding:0 max(5vw,16px);max-width:1220px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
@@ -46,6 +47,7 @@ body:not([data-m=solar]) [data-for=solar],body[data-m=solar] [data-for=camp]{dis
 .hero>svg{display:block;width:100%;height:clamp(210px,27.5vw,520px);margin-top:12px}
 @media(min-width:900px){.hero>svg{margin-top:-190px}}
 </style>
+<div id="inapp" hidden><p>Ca să meargă microfonul, deschide pagina în Chrome.</p><a id="chrome">Deschide în Chrome</a></div>
 <header class="hero">
   <div class="in">
     <div class="top"><b>Caietul Vorbit</b><span>În pregătire</span></div>
@@ -198,7 +200,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 .wa{background:#0c7a3d;color:#fff;font-size:22px;font-weight:600;text-decoration:none;text-align:center;padding:20px;border-radius:40px}
 </style>
 <section class="band join" id="inscriere"><div class="in">
-  <div><h2 data-for="camp">Căutăm primii 20 de fermieri</h2><h2 data-for="solar">Căutăm primii 20 de legumicultori</h2>
+  <div><h2 data-for="camp">Căutăm primii 25 de fermieri</h2><h2 data-for="solar">Căutăm primii 25 de legumicultori</h2>
     <p style="margin-top:14px">Aplicația nu e gata. O construim doar dacă vă folosește cu adevărat.</p>
     <p class="price">39 lei</p><p>pe lună, prețul la care ne gândim. Nu plătești nimic acum.</p></div>
   <div class="ask">
@@ -234,6 +236,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="scroll" tabindex="0" aria-label="Previzualizarea foii"><div class="paper" id="paper"></div></div>
 </div>
 
-<script src="app.js?v=22c41839"></script>
+<script src="app.js?v=7d05ce29"></script>
 </body>
 </html>
