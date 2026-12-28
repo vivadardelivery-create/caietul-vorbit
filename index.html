@@ -202,7 +202,10 @@ const day=k=>{const d=new Date();d.setDate(d.getDate()-k);return dstr(d)};
 const N='(\\d+(?:\\.\\d+)?)',U='(?:de )?(litri|litru|l|kilograme|kilogram|kile|kil|kg|grame|gram|g|mililitri|mililitru|ml)\\b',HA='(?:hectare|hectarele|hectar|hectarul|ha)\\b';
 const unit=u=>/^l/.test(u)?'l':/^k/.test(u)?'kg':/^m/.test(u)?'ml':'g';
 const uname=(q,u)=>fmt(q)+' '+(u==='l'?(q===1?'litru':'litri'):u);
-const cap=s=>s.replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const cap=s=>s.replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/ De (?=\S)/g,' de ');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+/* pune inapoi diacriticele asa cum le-a auzit telefonul */
+let DIA={};const learn=raw=>{DIA={};for(const w of raw.toLowerCase().split(/[^\p{L}]+/u))if(w)DIA[norm(w)]=w};const dia=s=>s.replace(/[a-z]+/g,w=>DIA[w]||w);
 
 const W1={zero:0,unu:1,una:1,doi:2,doua:2,trei:3,patru:4,cinci:5,sase:6,sapte:7,opt:8,noua:9,zece:10,unsprezece:11,doisprezece:12,douasprezece:12,treisprezece:13,paisprezece:14,cincisprezece:15,saisprezece:16,saptesprezece:17,optsprezece:18,nouasprezece:19},W10={douazeci:20,treizeci:30,patruzeci:40,cincizeci:50,saizeci:60,saptezeci:70,optzeci:80,nouazeci:90};
 function nums(t){
@@ -223,8 +226,20 @@ function nums(t){
 }
 const STOP=new Set('pe la in azi ieri alaltaieri astazi cu am si de pentru dimineata aseara seara contra impotriva din ora acum ca sa parcela sola tarlaua lotul stropit dat hectar hectare'.split(' '));
 const DROP=new Set('1 niste un o solutie solutia substanta produs produsul produsului numele cheama numeste se este e ala asta cu am folosit dat pus aplicat erbicid erbicidul fungicid fungicidul insecticid insecticidul acaricid acaricidul ceva de cred'.split(' '));
-function nameIn(s){const o=[];for(const w of s.trim().split(/\s+/)){if(!o.length&&DROP.has(w))continue;if(!w||w==='|'||STOP.has(w)||cultOf(w))break;o.push(w);if(o.length===4)break}const n=o.join(' ');return /[a-z]{3}/.test(n)?cap(n).replace(/\b(sg|ec|wg|sc|od|wp|sl)\b/gi,x=>x.toUpperCase()):''}
+const VB=new Set('a au e era m mi apoi dupa mai nu gata asta aia atat'.split(' '));
+function nameIn(s){
+  const W=s.trim().split(/\s+/),o=[];let i=0,rest='';
+  for(;i<W.length;i++){const w=W[i];
+    if(!o.length&&DROP.has(w))continue;
+    if(w==='de'&&o.length){const x=W[i+1]||'';if(!/^[a-z]{3}/.test(x)||STOP.has(x)||(cultOf(x)&&!/^(ulei|extract|zeama)/.test(o[0])))break;o.push(w,x);i++;continue}
+    if(w==='si'&&o.length&&!VB.has(W[i+1])){rest=nameIn(W.slice(i+1).join(' '));break}
+    if(!w||w==='|'||STOP.has(w)||cultOf(w))break;
+    o.push(w);if(o.length>=5)break}
+  const n=o.join(' ');if(!/[a-z]{3}/.test(n))return'';
+  return cap(dia(n)).replace(/\b(sg|ec|wg|sc|od|wp|sl)\b/gi,x=>x.toUpperCase())+(rest?' + '+rest:'')
+}
 function parse(raw,ask){
+  learn(raw);
   let t=' '+raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[,.](\d)/g,'$1.$2').replace(/[^a-z0-9.,\/ ]/g,' ').replace(/[,;]|\.(?!\d)/g,' | ').replace(/(\d)([a-z])/g,'$1 $2').replace(/\s+/g,' ').trim()+' ';
   t=nums(t.trim());const all=t,o={};let m;
   o.skip=/\bnu (?:mai )?(?:stiu|conteaza|retin|tin minte)\b|\bsari\b|\bfara nume\b/.test(t);
@@ -237,7 +252,7 @@ function parse(raw,ask){
   ||eat(new RegExp('\\b('+WD.join('|')+')\\b'),x=>{const k=(new Date().getDay()-WD.indexOf(x[1])+7)%7||7;o.data=day(k)});
   eat(/(?:la |pe la )?\bora (\d{1,2})(?:[:. ](\d{2}))?\b/,x=>{if(+x[1]>23||+(x[2]||0)>59)return false;o.ora=x[1].padStart(2,'0')+':'+(x[2]||'00')})||eat(/\bla (\d{1,2}) (?:dimineata|seara)\b/,x=>{const h=+x[1]+(/seara/.test(x[0])&&+x[1]<12?12:0);if(h<24)o.ora=String(h).padStart(2,'0')+':00'});
   // parcela
-  eat(/\b(?:parcela|sola|tarlaua|tarla|lotul)(?: (?:numarul|numaru|nr) ?| )(\d+)\b/,x=>{o.parc='Parcela '+x[1]})||eat(/\b(?:parcela|sola|tarlaua|lotul) ([a-z ]{3,30}?)(?= \||$| cu | am | \d)/,x=>{o.parc='Parcela '+x[1].trim()});
+  eat(/\b(?:parcela|sola|tarlaua|tarla|lotul)(?: (?:numarul|numaru|nr) ?| )(\d+)\b/,x=>{o.parc='Parcela '+x[1]})||eat(/\b(?:parcela|sola|tarlaua|lotul) ([a-z ]{3,30}?)(?= \||$| cu | am | \d)/,x=>{o.parc='Parcela '+dia(x[1].trim())});
   // cantitate
   const amt=(q,u,per)=>{if(!(+q>0))return false;o.q=+q;o.u=unit(u);o.per=per};
   eat(new RegExp(N+' '+U+'([a-z ]{0,30}?) (?:la|in) '+N+' (?:de )?(?:litri|litru|l) (?:de )?apa\\b'),x=>{if(amt(x[1],x[2],'apa')===false)return false;o.apa=+x[4];x.mid=x[3]});
@@ -253,13 +268,16 @@ function parse(raw,ask){
   eat(new RegExp(N+' (?:de )?'+HA),x=>{if(!(+x[1]>0))return false;o.ha=+x[1]})||eat(new RegExp(N+' (?:de )?ari\\b'),x=>{o.ha=+x[1]/100})||eat(/\b(?:un|1) hectar\b/,()=>{o.ha=1});
   if(!o.ha&&ask==='ha'&&(m=t.match(new RegExp(N))))o.ha=+m[1]||undefined;
   // cultura
+  t=t.replace(/\b((?:ulei|extract)(?:ul)? de) [a-z]+/g,(m,a)=>{o.oil=m;return a+' #'});
   for(const w of t.split(/\s+/)){const c=cultOf(w);if(c&&(!o.cult||o.no))o.cult=c}
   // produs
+  if(o.oil){t=t.replace(/\b(?:ulei|extract)(?:ul)? de #/,o.oil);delete o.oil}
   for(const k in TY)if(all.includes(k))o.tip=TY[k];
   if(ask!=='parc'&&ask!=='cult'){
     const P=[/\bde nume ([^|]+)/,/\b(?:erbicid|fungicid|insecticid|acaricid)(?:ul|ului)? ([^|]+)/,/\bcu ([^|]+)/,/\|\s*de ([a-z][^|]*)/,/\bam (?:mai )?(?:dat|pus|folosit|aplicat|bagat)(?: cu)? ([^|]+)/];
     for(const re of P){for(const x of t.matchAll(new RegExp(re.source,'g'))){const n=nameIn(x[1]);if(n){o.nume=n;break}}if(o.nume)break}
   }
+  if(!o.nume&&o.q&&(!ask||ask==='prod')&&(m=t.match(/^([a-z][^|]*)/))&&!/^(?:buna|salut|pai|deci|cam|vreo|am|m|ma|da|nu|uite|asculta|zi|noroc|alo|eu|noi|scrie|noteaza|trece|pune)\b/.test(t))o.nume=nameIn(m[1]);
   for(const k of Object.keys(o))if(o[k]===undefined||o[k]==='')delete o[k];
   return o;
 }
@@ -274,9 +292,9 @@ function step(d,ask,raw){
   else if(o.skip&&ask==='prod'){d.tip=d.tip||'Produs';d.prod='Produs (nume nespus)'}
   else if(o.skip&&ask==='parc')d.parc='parcelă nespusă';
   else{
-    if(ask==='nume'||ask==='prod'){if(!o.nume&&!o.q&&!o.ha&&!o.cult&&!o.tip&&!o.data){const n=nameIn(clean.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 -]/g,' '));if(n&&!o.no&&!o.yes)o.nume=n}}
+    if(ask==='nume'||ask==='prod'){if(!o.nume&&!o.q&&!o.ha&&!o.cult&&!o.tip&&!o.data){const n=nameIn(norm(clean).replace(/[^a-z0-9 -]/g,' '));if(n&&!o.no&&!o.yes)o.nume=n}}
     if(ask==='cult'&&!o.cult&&!has(o)&&!o.no&&!o.yes&&/\p{L}{3}/u.test(clean))o.cult=cap(clean.replace(/^(?:la|pe|de|un|o)\s+/i,'').slice(0,30));
-    if(ask==='parc'&&!/\d/.test(o.parc||'')&&!o.no&&!o.yes&&!o.q&&!o.data){const n=clean.replace(/^(?:pe\s+)?(?:parcela|sola|tarlaua|lotul)?\s*/i,'').slice(0,40);if(n){o.parc='Parcela '+n;delete o.cult;delete o.ha}}
+    if(ask==='parc'&&!/\d/.test(o.parc||'')&&!o.no&&!o.yes&&!o.q&&!o.data){const n=clean.replace(/^(?:pe\s+)?(?:parcela|sola|tarlaua|lotul)?\s*/i,'').slice(0,40),k=nums(norm(n)).replace(/^(?:numarul|numaru|nr) /,'');if(n){o.parc='Parcela '+(/^\d+$/.test(k)?k:n);delete o.cult;delete o.ha}}
     if(d.q&&!d.per&&/^\s*(?:la|pe) hectar/i.test(raw))o.which='ha';
     if(!has(o))return{d,ask:ask||'prod',miss:1};
     if(o.tip)d.tip=o.tip;
@@ -305,8 +323,10 @@ function ask(k){S.ask=k;const d=S.d;say(k==='ok'?`Am înțeles așa:\n${d.prod}\
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function send(raw){
   raw=raw.trim().slice(0,300);if(!raw)return;say(raw,1);
+  /* dupa salvare, „am zis ca...” sau „nu, ...” corecteaza ultimul rand scris */
+  if(!S.d&&S.rows[0]?.d&&/^(?:nu\b|n-am zis|gresit|ti-am (?:zis|spus)|(?:eu )?am (?:zis|spus))/.test(norm(raw))){S.d={...S.rows[0].d};S.ask='ok';S.edit=true}
   const x=step(S.d,S.ask,raw);
-  if(x.save){const d=x.save;S.rows.unshift({prod:d.prod,doza:dose(d),parc:d.parc,cult:d.cult,ha:d.ha,data:d.data,ora:d.ora});S.d=null;S.ask='';say('Gata, am scris în caiet.',0,'gata');draw(1);return showBook(1)}
+  if(x.save){const d=x.save;if(S.edit){S.rows.shift();S.edit=false}S.rows.unshift({d,prod:d.prod,doza:dose(d),parc:d.parc,cult:d.cult,ha:d.ha,data:d.data,ora:d.ora});S.d=null;S.ask='';say('Gata, am scris în caiet.\nDacă ceva e greșit, spune: „nu” sau „am zis că…”.',0,'gata');draw(1);return showBook(1)}
   if(x.miss){say(S.ask?HELP[S.ask]:'Nu am înțeles. Spune, de exemplu: am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.',0,'nu');return draw(1)}
   S.d=x.d;ask(x.ask);
 }
@@ -356,11 +376,11 @@ $('vb').addEventListener('click',()=>{voce=!voce;store('voce',voce?'1':'0');hush
 $('mic').addEventListener('click',listen);
 $('heromic').addEventListener('click',()=>{listen();$('demo').querySelector('.pad').scrollIntoView({block:'center'})});
 $('wr').addEventListener('click',()=>keyboard(false));
-$('ex').addEventListener('click',()=>{S.d=null;S.ask='';send(EX[S.ex++%EX.length])});
+$('ex').addEventListener('click',()=>{S.d=null;S.edit=false;S.ask='';send(EX[S.ex++%EX.length])});
 $('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){const k=b.dataset.k;for(const f of FIX[k])delete S.d[f];say(b.textContent,1);ask(k)}else send(b.dataset.v)});
 $('f').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';$('msg').blur();if(v.trim()){$('f').hidden=true;status('Apasă și vorbește')}send(v)});
-$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.rows.splice(+b.dataset.del,1);$('note').textContent='Rând șters.';draw()}});
-$('reset').addEventListener('click',()=>{S={...S,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.rows.splice(+b.dataset.del,1);if(S.edit&&+b.dataset.del===0)S.edit=false;$('note').textContent='Rând șters.';draw()}});
+$('reset').addEventListener('click',()=>{S={...S,edit:false,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
 $('copy').addEventListener('click',async()=>{
   if(!S.rows.length){$('note').textContent='Caietul e gol. Apasă întâi DA la un rând.';return}
   const t=[['Produs','Cantitate','Parcelă','Cultură','Suprafață (ha)','Data','Ora'],...S.rows.map(r=>[r.prod,r.doza,r.parc||'',r.cult,fmt(r.ha),r.data,r.ora||''])].map(r=>r.join('\t')).join('\n');
