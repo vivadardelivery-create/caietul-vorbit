@@ -166,7 +166,7 @@ try{const v=JSON.parse(store('rows')||'[]');if(Array.isArray(v))S.rows=v.filter(
 const CNT='https://abacus.jasoncameron.dev/hit/caietul-vorbit-ro/',DONE={};
 const count=k=>{
   if(DONE[k]||store('n.'+k)||store('eu')==='1'||navigator.webdriver&&!window.TESTC||!/github\.io$/.test(location.hostname)&&!window.TESTC)return;
-  DONE[k]=1;const m=/^(?:foaia|wa|exemplu)$/.test(k)?'':'-'+(MOD||'nespus'),go=u=>fetch(CNT+u,{keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
+  DONE[k]=1;const m=/^(?:foaia|whatsapp|exemplu)$/.test(k)?'':'-'+(MOD||'nespus'),go=u=>fetch(CNT+u,{keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
   try{go(k+m).then(x=>{if(!x.ok)throw 0;store('n.'+k,'1');if(k==='deschis'||k==='gata')return go('zi-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})+'-'+k)}).catch(()=>{DONE[k]=0})}catch{}};
 const HELLO=()=>MOD==='solar'?'Bună! Ce ai stropit în solar?':MOD?'Bună! Ce ai stropit?':'Bună! Unde lucrezi, la câmp sau în solar?';
 {const u=/[?&](solar|camp)\b/.exec(location.search),v=u?u[1]:store('mod');if(v==='solar'||v==='camp'){MOD=v;store('mod',v)}}
@@ -289,7 +289,7 @@ for(const i of[0,1,2])$('w'+i).addEventListener('input',()=>{store('cine',JSON.s
 const closeSheet=()=>{$('sheet').hidden=true;document.body.classList.remove('print');document.body.style.overflow='';$('print').focus()};
 $('closes').addEventListener('click',closeSheet);$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('doprint').addEventListener('click',()=>{if(!window.print||INAPP){$('pmsg').textContent='De aici telefonul nu poate printa. Apasă cele trei puncte de sus și alege „Deschide în Chrome”.';return}window.print()});
-for(const a of document.querySelectorAll('a.wa'))a.addEventListener('click',()=>count('wa'));
+for(const a of document.querySelectorAll('a.wa'))a.addEventListener('click',()=>count('whatsapp'));
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==MOD)setMode(b.dataset.mode)});
 draw();
 }
