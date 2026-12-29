@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cifrele Caietului Vorbit</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2712%27 fill=%27%23c62a17%27/%3E%3Crect x=%279.5%27 y=%275%27 width=%275%27 height=%279%27 rx=%272.5%27 fill=%27white%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1c12);--ink:light-dark(#0f2e1c,#eaf3e6);--soft:light-dark(#4a6152,#a9bfae);--field:light-dark(#ffd91a,#143a23);--fieldink:light-dark(#0f2e1c,#ffe45c);--leaf:light-dark(#e6f2dc,#12301e);--line:light-dark(#c9d8c4,#2c4d38);--red:light-dark(#c62a17,#ff8a73);--btn:light-dark(#0f2e1c,#ffd91a);--btnink:light-dark(#fff,#0f2e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 48px;display:grid;gap:28px}
+h1,h2,.n{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}h1{font-size:36px}h2{font-size:25px;margin-bottom:12px}p{margin:0}
+.big{background:var(--field);color:var(--fieldink);border-radius:18px;padding:22px 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.big .n{font-size:72px}.big p{font-size:18px;font-weight:600;line-height:1.25}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}li>div{display:flex;justify-content:space-between;gap:12px;font-weight:600}li>div b{font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2}
+.bar{display:block;height:14px;background:var(--leaf);border-radius:0 4px 4px 0;margin-top:5px}.bar i{display:block;height:100%;background:light-dark(#0c7a3d,#4fae6d);border-radius:0 4px 4px 0}
+.s{font-size:15px;color:var(--soft)}table{border-collapse:collapse;width:100%}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:600;font-size:15px;line-height:1.2;color:var(--soft)}
+button{font:600 19px/1.2 Barlow,sans-serif;min-height:56px;padding:12px 22px;border-radius:30px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;width:100%}button:disabled{opacity:.6}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:flex;gap:12px;align-items:flex-start}input{width:26px;height:26px;flex:none;margin:0;accent-color:#0c7a3d}
+</style></head><body><main>
+<div><h1>Cine a încercat Caietul Vorbit</h1><p class="s" id="st" role="status">Se încarcă…</p></div>
+<div class="big"><div><div class="n" id="a">–</div><p>au deschis aplicația</p></div><div><div class="n" id="b">–</div><p>au făcut proba până la capăt</p></div></div>
+<section><h2>Pas cu pas</h2><ol id="pasi"></ol></section>
+<section><h2>Solar și câmp</h2><table><thead><tr><th>Pas</th><th>Solar</th><th>Câmp</th><th>N-au ales</th></tr></thead><tbody id="mod"></tbody></table></section>
+<section><h2>Zi de zi</h2><table><thead><tr><th>Ziua</th><th>Au deschis</th><th>Au terminat proba</th></tr></thead><tbody id="zile"></tbody></table></section>
+<button type="button" id="re">Arată cifrele de acum</button>
+<label><input type="checkbox" id="eu" checked><span>Nu mă număra pe mine, pe telefonul ăsta<br><span class="s">Lasă bifat, ca probele tale să nu strice cifrele.</span></span></label>
+<p class="s">Se numără telefoane, nu nume: același telefon intră o singură dată la fiecare pas. Cine șterge datele telefonului sau schimbă browserul poate fi numărat iar. Numărătoarea a început pe 29 decembrie 2026.</p>
+</main><script>
+const $=i=>document.getElementById(i),API='https://abacus.jasoncameron.dev/get/caietul-vorbit-ro/',M=['solar','camp','nespus'],P=[['deschis','Au deschis aplicația'],['mic','Au apăsat microfonul'],['proba','Au spus sau au scris o stropire'],['gata','Au terminat proba: stropirea e în caiet']],X=[['foaia','Au deschis foaia de printat'],['wa','Au apăsat pe WhatsApp'],['exemplu','S-au uitat la un exemplu']];
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+if(ls('caiet.eu')===null)ls('caiet.eu','1');$('eu').checked=ls('caiet.eu')==='1';$('eu').onchange=()=>ls('caiet.eu',$('eu').checked?'1':'0');
+const get=async k=>{const r=await fetch(API+k,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});if(r.status===404)return 0;if(!r.ok)throw r.status;return +(await r.json()).value||0};
+const day=n=>new Date(Date.now()-n*864e5),iso=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'}),f=n=>n.toLocaleString('ro-RO');
+async function load(){const b=$('re');b.disabled=true;$('st').textContent='Se încarcă…';
+  try{
+    const D=[0,1,2,3,4,5].filter(n=>iso(day(n))>='2026-12-29'),keys=[...P.flatMap(p=>M.map(m=>p[0]+'-'+m)),...X.map(x=>x[0]),...D.flatMap(n=>['deschis','gata'].map(k=>'zi-'+iso(day(n))+'-'+k))];
+    const V=Object.fromEntries(await Promise.all(keys.map(async k=>[k,await get(k)]))),T=k=>M.reduce((s,m)=>s+V[k+'-'+m],0);
+    $('a').textContent=f(T('deschis'));$('b').textContent=f(T('gata'));
+    const L=[...P.map(p=>[p[1],T(p[0])]),...X.map(x=>[x[1],V[x[0]]])],mx=Math.max(1,...L.map(l=>l[1]));
+    $('pasi').innerHTML=L.map(l=>`<li><div><span>${l[0]}</span><b>${f(l[1])}</b></div><span class="bar" aria-hidden="true"><i style="width:${l[1]/mx*100}%"></i></span></li>`).join('');
+    $('mod').innerHTML=P.map((p,i)=>`<tr><td>${['Au deschis','Microfon','Au spus ceva','Au terminat'][i]}</td>${M.map(m=>`<td>${f(V[p[0]+'-'+m])}</td>`).join('')}</tr>`).join('');
+    $('zile').innerHTML=D.map(n=>`<tr><td>${n===0?'Azi':n===1?'Ieri':day(n).toLocaleDateString('ro-RO',{day:'numeric',month:'long',timeZone:'Europe/Bucharest'})}</td><td>${f(V['zi-'+iso(day(n))+'-deschis'])}</td><td>${f(V['zi-'+iso(day(n))+'-gata'])}</td></tr>`).join('');
+    $('st').textContent='Cifrele de la ora '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})
+  }catch(e){$('st').textContent=e===429?'Ai întrebat prea des. Așteaptă 10 secunde și apasă iar.':'Contorul nu răspunde acum. Încearcă din nou peste un minut.'}
+  setTimeout(()=>b.disabled=false,10000)}
+$('re').onclick=load;load();
+</script></body></html>

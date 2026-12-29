@@ -162,8 +162,17 @@ const EXS={camp:['Am stropit 3 hectare de porumb cu Erbicid Lan, 2 litri la hect
 let S={log:[],d:null,ask:'',rows:[],ex:0,form:{}};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('caiet.'+k);localStorage.setItem('caiet.'+k,v)}catch{return null}};
 try{const v=JSON.parse(store('rows')||'[]');if(Array.isArray(v))S.rows=v.filter(x=>x&&x.prod&&x.doza&&x.cult&&Number.isFinite(x.ha)&&x.data).map(x=>({...x,parc:typeof x.parc==='number'?'Parcela '+x.parc:String(x.parc||'')}))}catch{}
+/* Contor: numara doar pasi (deschis, microfon, proba...), o data pe telefon. Nu trimite niciun cuvant din ce spune omul. */
+const CNT='https://abacus.jasoncameron.dev/hit/caietul-vorbit-ro/',DONE={};
+const count=k=>{
+  if(DONE[k]||store('n.'+k)||store('eu')==='1'||navigator.webdriver&&!window.TESTC||!/github\.io$/.test(location.hostname)&&!window.TESTC)return;
+  DONE[k]=1;const m=/^(?:foaia|wa|exemplu)$/.test(k)?'':'-'+(MOD||'nespus'),go=u=>fetch(CNT+u,{keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
+  try{go(k+m).then(x=>{if(!x.ok)throw 0;store('n.'+k,'1');if(k==='deschis'||k==='gata')return go('zi-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})+'-'+k)}).catch(()=>{DONE[k]=0})}catch{}};
 const HELLO=()=>MOD==='solar'?'Bună! Ce ai stropit în solar?':MOD?'Bună! Ce ai stropit?':'Bună! Unde lucrezi, la câmp sau în solar?';
 {const u=/[?&](solar|camp)\b/.exec(location.search),v=u?u[1]:store('mod');if(v==='solar'||v==='camp'){MOD=v;store('mod',v)}}
+/* Cine vine din Facebook in Chrome a fost deja numarat acolo. */
+{const u=/[?&]mic=([df])/.exec(location.search);if(u){DONE.deschis=1;store('n.deschis','1');if(u[1]==='f'){DONE.mic=1;store('n.mic','1')}}}
+count('deschis');
 function setMode(m,keep){MOD=m;store('mod',m);if(!keep){S.d=null;S.edit=false;S.ask='';S.log=[];S.ex=0;hush()}try{history.replaceState(null,'','?'+m)}catch{}draw()}
 
 const say=(t,me,k)=>S.log.push({t,me,k});
@@ -177,7 +186,7 @@ function send(raw){
   if(!MOD&&!S.d){const w=norm(raw).replace(/[^a-z ]/g,'').trim();if(/^(?:(?:la|in|pe) )?(?:camp|solar|solarii|sera)$/.test(w))return setMode(/camp/.test(w)?'camp':'solar')}
   const x=step(S.d,S.ask,raw);
   if(!MOD&&x.d){MOD=x.d.s?'solar':'camp';store('mod',MOD)}
-  if(x.save){const d=x.save;if(S.edit){S.rows.shift();S.edit=false}S.rows.unshift({d,prod:d.prod,doza:dose(d),parc:d.parc,cult:d.cult,ha:d.ha,data:d.data,ora:d.ora,s:d.s,ag:d.ag});S.d=null;S.ask='';say('Gata, am scris în caiet.\nDacă ceva e greșit, spune: „nu” sau „am zis că…”.',0,'gata');draw(1);return showBook(1)}
+  if(x.save){const d=x.save;if(S.own)count('gata');if(S.edit){S.rows.shift();S.edit=false}S.rows.unshift({d,prod:d.prod,doza:dose(d),parc:d.parc,cult:d.cult,ha:d.ha,data:d.data,ora:d.ora,s:d.s,ag:d.ag});S.d=null;S.ask='';say('Gata, am scris în caiet.\nDacă ceva e greșit, spune: „nu” sau „am zis că…”.',0,'gata');draw(1);return showBook(1)}
   if(x.miss){say(S.ask?HELP[qkey(S.ask,S.d)]:MOD==='solar'?'Nu am înțeles. Spune, de exemplu: am stropit roșiile cu… și numele produsului.':'Nu am înțeles. Spune, de exemplu: am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.',0,'nu');return draw(1)}
   S.d=x.d;ask(x.ask);
 }
@@ -207,15 +216,15 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let direct=!!S
 const INAPP=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview/.test(navigator.userAgent);
 /* Aici recunoasterea vocii nu exista: microfonul devine un link adevarat, apasat de om, care deschide Chrome. */
 const DROID=/Android/.test(navigator.userAgent),ESC=INAPP||(!SR&&DROID&&!window.claude);
-const escUrl=()=>location.host+location.pathname+'?'+(MOD?MOD+'&':'')+'mic';
-const escHref=()=>'intent://'+escUrl()+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+escUrl())+';end';
+const escUrl=w=>location.host+location.pathname+'?'+(MOD?MOD+'&':'')+'mic='+w;
+const escHref=w=>'intent://'+escUrl(w)+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+escUrl(w))+';end';
 function escHelp(){hush();$('esc').hidden=false;$('esc').scrollIntoView({block:'center'})}
-function escSync(){if(!ESC)return;for(const a of document.querySelectorAll('a.esc,#chrome'))a.href=DROID?escHref():'#'}
+function escSync(){if(!ESC)return;for(const a of document.querySelectorAll('a.esc,#chrome'))a.href=DROID?escHref(a.id==='chrome'?'d':'f'):'#'}
 if(ESC){$('inapp').hidden=false;
   for(const id of['mic','heromic']){const m=$(id),a=document.createElement('a');a.className='esc';a.setAttribute('aria-label','Deschide în Chrome ca să poți vorbi');m.parentNode.insertBefore(a,m);a.appendChild(m);m.tabIndex=-1;m.style.pointerEvents='none'}
   $('say').textContent=DROID?'Apasă. Se deschide în Chrome și poți vorbi.':'Aici microfonul e blocat';
   if(!DROID){$('chrome').hidden=true;$('inapp').querySelector('p').textContent='Ca să meargă microfonul, apasă cele trei puncte și alege „Deschide în browser”.'}
-  document.addEventListener('click',e=>{if(!e.target.closest('a.esc,#chrome'))return;if(!DROID){e.preventDefault();return escHelp()}
+  document.addEventListener('click',e=>{const l=e.target.closest('a.esc,#chrome');if(!l)return;if(l.id!=='chrome')count('mic');if(!DROID){e.preventDefault();return escHelp()}
     setTimeout(()=>{if(!document.hidden)escHelp()},1500)});
   $('esckb').addEventListener('click',()=>{$('esc').hidden=true;status('Vorbește de la tastatură');keyboard(true)})}
 else if(/[?&]mic\b/.test(location.search))addEventListener('load',()=>setTimeout(()=>$('mic').scrollIntoView({block:'center'}),150));
@@ -227,6 +236,7 @@ function speak(k){hush();if(!voce||!k)return;au=new Audio('voce/'+k+'.mp3');au.p
 function keyboard(voice){$('f').hidden=false;$('hint').innerHTML=voice?`Apasă în căsuța de mai jos, apoi pe microfonul mic ${document.querySelector('.mic').outerHTML} de pe tastatura telefonului și vorbește. La final, apasă Trimite.`:'Scrie cum ai vorbi, apoi apasă Trimite.';$('msg').focus()}
 function listen(){
   if(rec){rec.stop();return}
+  count('mic');
   if(!direct){status('Vorbește de la tastatură');keyboard(true);return}
   hush();let got='',bad='';
   rec=new SR();rec.lang='ro-RO';rec.interimResults=true;rec.maxAlternatives=4;
@@ -234,7 +244,7 @@ function listen(){
   rec.onresult=e=>{const R=[...e.results];got=R.length===1&&R[0].isFinal?[...R[0]].map(a=>a.transcript).sort((a,b)=>Object.keys(parse(b,S.ask)).length-Object.keys(parse(a,S.ask)).length)[0]:R.map(r=>r[0].transcript).join(' ');status('„'+got+'”')};
   rec.onerror=e=>bad=e.error;
   rec.onend=()=>{rec=null;$('mic').classList.remove('on');
-    if(got.trim()){mute=0;status('Apasă și vorbește');send(got)}
+    if(got.trim()){mute=0;status('Apasă și vorbește');S.own=true;count('proba');send(got)}
     else if(/not-allowed|service|audio-capture|language|network/.test(bad)){direct=false;status('Microfonul e blocat aici. Folosește tastatura.');keyboard(true)}
     else if(++mute>1){mute=0;status('Tot nu te aud. Încearcă de la tastatură.');keyboard(true)}
     else status('Nu am auzit nimic. Mai apasă o dată.')};
@@ -247,9 +257,9 @@ $('vb').addEventListener('click',()=>{voce=!voce;store('voce',voce?'1':'0');hush
 $('mic').addEventListener('click',listen);
 $('heromic').addEventListener('click',()=>{listen();$('demo').querySelector('.pad').scrollIntoView({block:'center'})});
 $('wr').addEventListener('click',()=>keyboard(false));
-$('ex').addEventListener('click',()=>{S.d=null;S.edit=false;S.ask='';{const X=EXS[MOD||'camp'];send(X[S.ex++%X.length])}});
+$('ex').addEventListener('click',()=>{S.d=null;S.edit=false;S.ask='';S.own=false;count('exemplu');{const X=EXS[MOD||'camp'];send(X[S.ex++%X.length])}});
 $('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode)return setMode(b.dataset.mode);if(b.dataset.k){const k=b.dataset.k;for(const f of FIX[k])delete S.d[f];say(b.textContent,1);ask(k)}else send(b.dataset.v)});
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';$('msg').blur();if(v.trim()){$('f').hidden=true;status('Apasă și vorbește')}send(v)});
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';$('msg').blur();if(v.trim()){$('f').hidden=true;status('Apasă și vorbește');S.own=true;count('proba')}send(v)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){S.rows.splice(+b.dataset.del,1);if(S.edit&&+b.dataset.del===0)S.edit=false;$('note').textContent='Rând șters.';draw()}});
 $('reset').addEventListener('click',()=>{S={...S,edit:false,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
 $('copy').addEventListener('click',async()=>{
@@ -274,11 +284,12 @@ $('print').addEventListener('click',()=>{
   const n=mine().length;if(!n){$('note').textContent=S.rows.length?`Nu ai nimic scris la „${MOD==='solar'?'Solar':'Câmp'}”.`:'Caietul e gol. Apasă întâi DA la un rând.';return}
   $('shint').textContent=(n===1?'Ai un rând scris':'Ai '+n+' rânduri scrise')+` la „${MOD==='solar'?'Solar':'Câmp'}”. Ce lipsește completezi de mână pe hârtie.`;
   let w=[];try{w=JSON.parse(store('cine')||'[]')||[]}catch{}for(const i of[0,1,2])$('w'+i).value=w[i]||'';
-  $('pmsg').textContent='';hush();sheet();$('sheet').hidden=false;document.body.classList.add('print');document.body.style.overflow='hidden';$('sheet').scrollTop=0;$('doprint').focus({preventScroll:true})});
+  count('foaia');$('pmsg').textContent='';hush();sheet();$('sheet').hidden=false;document.body.classList.add('print');document.body.style.overflow='hidden';$('sheet').scrollTop=0;$('doprint').focus({preventScroll:true})});
 for(const i of[0,1,2])$('w'+i).addEventListener('input',()=>{store('cine',JSON.stringify([0,1,2].map(k=>$('w'+k).value)));sheet()});
 const closeSheet=()=>{$('sheet').hidden=true;document.body.classList.remove('print');document.body.style.overflow='';$('print').focus()};
 $('closes').addEventListener('click',closeSheet);$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('doprint').addEventListener('click',()=>{if(!window.print||INAPP){$('pmsg').textContent='De aici telefonul nu poate printa. Apasă cele trei puncte de sus și alege „Deschide în Chrome”.';return}window.print()});
+for(const a of document.querySelectorAll('a.wa'))a.addEventListener('click',()=>count('wa'));
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==MOD)setMode(b.dataset.mode)});
 draw();
 }
