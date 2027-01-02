@@ -151,6 +151,8 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
     <div class="reg" id="caiet" tabindex="-1">
       <div class="bar"><span>Caietul tău</span><span id="cnt"></span></div>
       <div class="body"><div id="draft"></div><div id="rows" style="display:grid;gap:10px"></div>
+      <a class="wa gata" data-for="camp" hidden href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-mi pe WhatsApp cum a mers</a>
+      <a class="wa gata" data-for="solar" hidden href="https://wa.me/40747460037?text=Bun%C4%83%21%20Am%20%C3%AEncercat%20Caietul%20Vorbit%20pentru%20solar%20%C8%99i%20vreau%20s%C4%83-l%20testez.">Scrie-mi pe WhatsApp cum a mers</a>
       <div class="acts"><button id="back" type="button" class="main">Mai notez o stropire</button><button id="print" type="button">Foaia de printat</button><button id="copy" type="button">Copiază caietul</button><button id="reset" type="button">Ia-o de la capăt</button></div>
       <p class="small" id="note" role="status"></p></div>
     </div>
@@ -199,7 +201,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--
 .join .in{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 .price{font:700 clamp(52px,9vw,84px)/1 "Barlow Semi Condensed",sans-serif;margin:20px 0 6px}
 .ask{background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;display:grid;gap:16px}.ask h3{font-size:32px}.ask p{font-size:19px}.ask .small{font-size:15px}
-.wa{background:#0c7a3d;color:#fff;font-size:22px;font-weight:600;text-decoration:none;text-align:center;padding:20px;border-radius:40px}
+.wa.gata{display:block;margin:14px 20px 4px;color:#fff}.wa.gata[hidden]{display:none!important}.wa{background:#0c7a3d;color:#fff;font-size:22px;font-weight:600;text-decoration:none;text-align:center;padding:20px;border-radius:40px}
 </style>
 <section class="band join" id="inscriere"><div class="in">
   <div><h2 data-for="camp">Căutăm primii 25 de fermieri</h2><h2 data-for="solar">Căutăm primii 25 de legumicultori</h2>
@@ -238,6 +240,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="scroll" tabindex="0" aria-label="Previzualizarea foii"><div class="paper" id="paper"></div></div>
 </div>
 
-<script src="app.js?v=7072e9eb"></script>
+<script src="app.js?v=142fb41c"></script>
 </body>
 </html>

@@ -71,7 +71,7 @@ function parse(raw,ask){
   ||eat(new RegExp('\\b('+WD.join('|')+')\\b'),x=>{const k=(new Date().getDay()-WD.indexOf(x[1])+7)%7||7;o.data=day(k)});
   eat(/(?:la |pe la )?\bora (\d{1,2})(?:[:. ](\d{2}))?\b/,x=>{if(+x[1]>23||+(x[2]||0)>59)return false;o.ora=x[1].padStart(2,'0')+':'+(x[2]||'00')})||eat(/\bla (\d{1,2}) (?:dimineata|seara)\b/,x=>{const h=+x[1]+(/seara/.test(x[0])&&+x[1]<12?12:0);if(h<24)o.ora=String(h).padStart(2,'0')+':00'});
   // parcela
-  if(SOL)eat(/\b(solarul|solariul|solar|sera)(?: (?:numarul|numaru|nr) ?| )(\d+)\b(?! (?:de )?(?:m|metri|mp|litri|l|ml|g|kg|grame|mililitri)\b)/,x=>{o.parc=(x[1]==='sera'?'Sera ':'Solarul ')+x[2]})||eat(/\b(solarul|solariul|sera) (?!(?:are|e|este|avea|meu|cu) )([a-z ]{3,30}?)(?= \||$| cu | am | la | pe | \d)/,x=>{const W=x[2].split(' '),k=W.findIndex(w=>cultOf(w)),n=(k<0?W:W.slice(0,k)).join(' ').replace(/ ?\b(?:de|cu|din|si)$/,'').trim();x.mid=k<0?'':W.slice(k).join(' ');if(n.length>2)o.parc=(x[1]==='sera'?'Sera ':'Solarul ')+dia(n)});
+  if(SOL)eat(/\b(solarul|solariul|solar|sera)(?: (?:numarul|numaru|nr) ?| )(\d+)\b(?! (?:de )?(?:m|metri|mp|litri|l|ml|g|kg|grame|mililitri|pompe|pompa|vermorele)\b)/,x=>{o.parc=(x[1]==='sera'?'Sera ':'Solarul ')+x[2]})||eat(/\b(solarul|solariul|sera) (?!(?:are|e|este|avea|meu|cu) )([a-z ]{3,30}?)(?= \||$| cu | am | la | pe | \d)/,x=>{const W=x[2].split(' '),k=W.findIndex(w=>cultOf(w)),n=(k<0?W:W.slice(0,k)).join(' ').replace(/ ?\b(?:de|cu|din|si)$/,'').trim();x.mid=k<0?'':W.slice(k).join(' ');if(n.length>2)o.parc=(x[1]==='sera'?'Sera ':'Solarul ')+dia(n)});
   eat(/\b(?:parcela|sola|tarlaua|tarla|lotul)(?: (?:numarul|numaru|nr) ?| )(\d+)\b/,x=>{o.parc='Parcela '+x[1]})||eat(/\b(?:parcela|sola|tarlaua|lotul) ([a-z ]{3,30}?)(?= \||$| cu | am | \d)/,x=>{o.parc='Parcela '+dia(x[1].trim())});
   // boli si daunatori
   for(const[re,n]of AG){if(eat(re,()=>{})){o.ag=o.ag?o.ag+', '+n:n}}
@@ -129,6 +129,9 @@ function step(d,ask,raw){
   else if(o.skip&&ask==='agent')d.ag='-';
   else if(o.skip&&ask==='sol')d.sol=0;
   else if(o.skip&&ask==='pompa'){d.apa=0;d.sol=0}
+  else if(o.skip&&/^(?:doza|unit|total)$/.test(ask)){d.noq=1;for(const k of FIX.doza)if(k!=='noq')delete d[k]}
+  else if(o.skip&&ask==='ha'){d.ha=0;d.noha=1}
+  else if(o.skip&&ask==='cult')d.cult='Cultură nespusă';
   else{
     if(ask==='nume'||ask==='prod'){if(!o.nume&&!o.q&&!o.ha&&!o.cult&&!o.tip&&!o.data){const n=nameIn(norm(clean).replace(/[^a-z0-9 -]/g,' '));if(n&&!o.no&&!o.yes)o.nume=n}}
     if(ask==='cult'&&!o.cult&&!has(o)&&!o.no&&!o.yes&&/\p{L}{3}/u.test(clean))o.cult=cap(clean.replace(/^(?:la|pe|de|un|o)\s+/i,'').slice(0,30));
@@ -138,6 +141,7 @@ function step(d,ask,raw){
     if(!has(o))return{d,ask:ask||'prod',miss:1};
     if(o.tip)d.tip=o.tip;
     if(o.nume)d.prod=o.nume+(d.tip&&d.tip!=='Produs'&&!o.nume.toLowerCase().includes(d.tip.toLowerCase())?` (${d.tip.toLowerCase()})`:'');
+    if('q'in o||'bare'in o)delete d.noq;if(o.ha)delete d.noha;
     if('q'in o){d.q=o.q;d.u=o.u;d.per=o.per||'';d.apa=o.apa;delete d.sol;delete d.bare}
     if(o.apaN)d.apa=o.apaN;
     if('sol'in o)d.sol=o.sol;
@@ -152,9 +156,10 @@ function step(d,ask,raw){
   if(d.per==='apa'&&d.pompe&&d.apa){d.sol=d.pompe*d.apa;delete d.pompe}
   return{d,ask:next(d)};
 }
-const next=d=>!d.prod?(d.tip?'nume':'prod'):d.bare?'unit':!d.q?'doza':!d.per?'total':d.per==='apa'&&d.apa===undefined?'pompa':d.per==='apa'&&d.s&&d.sol===undefined?'sol':!d.cult?'cult':!d.ha?'ha':!d.parc?'parc':d.s&&!d.ag?'agent':'ok';
-function dose(d){if(!d.q||!d.per)return d.q?uname(d.q,d.u):'';if(d.per==='apa')return uname(d.q,d.u)+(d.apa?' la '+fmt(d.apa)+' litri de apă':' la pompă')+(d.sol&&d.apa?', '+fmt(d.sol)+' litri de apă în total':'');if(d.per==='ha')return uname(d.q,d.u)+' la hectar';return uname(d.q,d.u)+' în total'+(d.ha?', adică '+uname(Math.round(d.q/d.ha*100)/100,d.u)+' la hectar':'')}
-const area=(ha,s)=>s?fmt(Math.round(ha*1e4))+' mp':fmt(ha)+(ha===1?' hectar':' hectare');
+const next=d=>!d.prod?(d.tip?'nume':'prod'):d.noq?next2(d):d.bare?'unit':!d.q?'doza':!d.per?'total':d.per==='apa'&&d.apa===undefined?'pompa':d.per==='apa'&&d.s&&d.sol===undefined?'sol':next2(d);
+const next2=d=>!d.cult?'cult':!d.ha&&!d.noha?'ha':!d.parc?'parc':d.s&&!d.ag?'agent':'ok';
+function dose(d){if(d.noq)return'cantitate nespusă';if(!d.q||!d.per)return d.q?uname(d.q,d.u):'';if(d.per==='apa')return uname(d.q,d.u)+(d.apa?' la '+fmt(d.apa)+' litri de apă':' la pompă')+(d.sol&&d.apa?', '+fmt(d.sol)+' litri de apă în total':'');if(d.per==='ha')return uname(d.q,d.u)+' la hectar';return uname(d.q,d.u)+' în total'+(d.ha?', adică '+uname(Math.round(d.q/d.ha*100)/100,d.u)+' la hectar':'')}
+const area=(ha,s)=>!ha?'suprafață nespusă':s?fmt(Math.round(ha*1e4))+' mp':fmt(ha)+(ha===1?' hectar':' hectare');
 /* cantitatea totala folosita si doza la hectar, pentru registrul oficial */
 const used=d=>!d||!d.q?0:d.per==='total'?d.q:d.per==='ha'?d.q*(d.ha||0):d.per==='apa'&&d.apa&&d.sol?d.q*d.sol/d.apa:0;
 
@@ -176,7 +181,7 @@ count('deschis');
 function setMode(m,keep){MOD=m;store('mod',m);if(!keep){S.d=null;S.edit=false;S.ask='';S.log=[];S.ex=0;hush()}try{history.replaceState(null,'','?'+m)}catch{}draw()}
 
 const say=(t,me,k)=>S.log.push({t,me,k});
-const HELP={prod:'Nu am înțeles. Spune numele produsului.',nume:'Nu am înțeles. Spune numele de pe bidon sau apasă „Nu știu”.',doza:'Nu am înțeles. Spune, de exemplu: 2 litri la hectar.',unit:'Nu am înțeles. Alege mai jos.',total:'Nu am înțeles. Alege mai jos.',cult:'Nu am înțeles. Spune, de exemplu: porumb.',ha:'Nu am înțeles. Spune un număr, de exemplu: 3 hectare.',parc:'Nu am înțeles. Spune parcela sau apasă „Nu știu”.',data:'Nu am înțeles. Spune, de exemplu: ieri.',cat:'Nu am înțeles. Spune, de exemplu: 50 de mililitri.',totals:'Nu am înțeles. Alege mai jos.',pompa:'Nu am înțeles. Spune, de exemplu: 16 litri.',sol:'Nu am înțeles. Spune, de exemplu: 60 de litri.',mp:'Nu am înțeles. Spune, de exemplu: o mie de metri.',solar:'Nu am înțeles. Spune, de exemplu: solarul 2.',agent:'Nu am înțeles. Spune, de exemplu: mană.',ok:'Nu am înțeles. E bine ce am scris? Apasă DA sau NU.',fix:'Nu am înțeles. Alege mai jos ce schimbăm.'};
+const HELP={prod:'Nu am înțeles. Spune numele produsului.',nume:'Nu am înțeles. Spune numele de pe bidon sau apasă „Nu știu”.',doza:'Nu am înțeles. Spune, de exemplu: 2 litri la hectar. Sau apasă „Nu știu” și completezi tu pe foaie.',unit:'Nu am înțeles. Alege mai jos.',total:'Nu am înțeles. Alege mai jos.',cult:'Nu am înțeles. Spune, de exemplu: porumb.',ha:'Nu am înțeles. Spune un număr, de exemplu: 3 hectare. Sau apasă „Nu știu” și completezi tu pe foaie.',parc:'Nu am înțeles. Spune parcela sau apasă „Nu știu”.',data:'Nu am înțeles. Spune, de exemplu: ieri.',cat:'Nu am înțeles. Spune, de exemplu: 50 de mililitri. Sau apasă „Nu știu” și completezi tu pe foaie.',totals:'Nu am înțeles. Alege mai jos.',pompa:'Nu am înțeles. Spune, de exemplu: 16 litri.',sol:'Nu am înțeles. Spune, de exemplu: 60 de litri.',mp:'Nu am înțeles. Spune, de exemplu: o mie de metri. Sau apasă „Nu știu” și completezi tu pe foaie.',solar:'Nu am înțeles. Spune, de exemplu: solarul 2.',agent:'Nu am înțeles. Spune, de exemplu: mană.',ok:'Nu am înțeles. E bine ce am scris? Apasă DA sau NU.',fix:'Nu am înțeles. Alege mai jos ce schimbăm.'};
 function ask(k){S.ask=k;const d=S.d;say(k==='ok'?`Am înțeles așa:\n${d.prod}\n${dose(d)}\n${d.cult}, ${area(d.ha,d.s)}\n${cap1(d.parc)}\n${d.ag&&d.ag!=='-'?'Pentru: '+d.ag+'\n':''}${d.data}${d.ora?', ora '+d.ora:''}\n\nE bine?`:Q[qkey(k,d)],0,qkey(k,d));draw(1)}
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function send(raw){
@@ -190,19 +195,20 @@ function send(raw){
   if(x.miss){say(S.ask?HELP[qkey(S.ask,S.d)]:MOD==='solar'?'Nu am înțeles. Spune, de exemplu: am stropit roșiile cu… și numele produsului.':'Nu am înțeles. Spune, de exemplu: am stropit 3 hectare de porumb cu erbicid, 2 litri la hectar.',0,'nu');return draw(1)}
   S.d=x.d;ask(x.ask);
 }
-const FIX={prod:['prod','tip'],doza:['q','u','per','apa','bare','sol','pompe'],agent:['ag'],cult:['cult'],ha:['ha'],parc:['parc'],data:[]};
+const FIX={prod:['prod','tip'],doza:['q','u','per','apa','bare','sol','pompe','noq'],agent:['ag'],cult:['cult'],ha:['ha','noha'],parc:['parc'],data:[]};
 const btn=(t,v,c='')=>`<button type="button" class="${c}" data-v="${v}">${t}</button>`;
 function draw(talk){
   $('log').innerHTML=[{t:HELLO()},...S.log].map(m=>`<div class="m${m.me?' me':''}">${esc(m.t)}</div>`).join('');
   $('log').scrollTop=1e6;
   const sl=!!S.d?.s,L=a=>a.map(x=>btn(x,x)).join('');
-  const B={ok:()=>btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'),nume:()=>btn('Nu știu','Nu știu'),prod:()=>btn('Nu știu','Nu știu'),parc:()=>(sl?btn('Am doar unul','Am doar unul'):'')+btn('Nu știu','Nu știu'),agent:()=>L(['Mană','Făinare','Păianjen','Musculiță albă','Tuta','Afide','Nu știu']),pompa:()=>L(['10 litri','12 litri','16 litri','20 litri','Nu știu']),sol:()=>btn('Nu știu','Nu știu'),total:()=>sl?L(['În total','La pompă','La hectar']):btn('La hectar','La hectar')+btn('În total','În total'),unit:()=>['Litri','Mililitri','Kilograme','Grame'].map(x=>btn(x,x)).join(''),cult:()=>sl?L(['Roșii','Castraveți','Ardei','Vinete','Salată']):['Porumb','Grâu','Rapiță','Floarea-soarelui'].map(x=>btn(x,x)).join(''),data:()=>['Azi','Ieri','Alaltăieri'].map(x=>btn(x,x)).join(''),fix:()=>[['prod','Produsul'],['doza','Cantitatea'],['cult','Cultura'],['ha',sl?'Metrii':'Hectarele'],['parc',sl?'Solarul':'Parcela'],...(sl?[['agent','Pentru ce']]:[]),['data','Ziua']].map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('')};
+  const B={ok:()=>btn('DA, e bine','Da','yes')+btn('NU, schimbă','Nu','nay'),nume:()=>btn('Nu știu','Nu știu'),prod:()=>btn('Nu știu','Nu știu'),doza:()=>btn('Nu știu','Nu știu'),ha:()=>btn('Nu știu','Nu știu'),parc:()=>(sl?btn('Am doar unul','Am doar unul'):'')+btn('Nu știu','Nu știu'),agent:()=>L(['Mană','Făinare','Păianjen','Musculiță albă','Tuta','Afide','Nu știu']),pompa:()=>L(['10 litri','12 litri','16 litri','20 litri','Nu știu']),sol:()=>btn('Nu știu','Nu știu'),total:()=>sl?L(['În total','La pompă','La hectar','Nu știu']):btn('La hectar','La hectar')+btn('În total','În total')+btn('Nu știu','Nu știu'),unit:()=>['Litri','Mililitri','Kilograme','Grame'].map(x=>btn(x,x)).join(''),cult:()=>sl?L(['Roșii','Castraveți','Ardei','Vinete','Salată']):['Porumb','Grâu','Rapiță','Floarea-soarelui'].map(x=>btn(x,x)).join(''),data:()=>['Azi','Ieri','Alaltăieri'].map(x=>btn(x,x)).join(''),fix:()=>[['prod','Produsul'],['doza','Cantitatea'],['cult','Cultura'],['ha',sl?'Metrii':'Hectarele'],['parc',sl?'Solarul':'Parcela'],...(sl?[['agent','Pentru ce']]:[]),['data','Ziua']].map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('')};
   $('try').innerHTML=!MOD&&!S.d?'<button type="button" class="pick" data-mode="camp">Câmp</button><button type="button" class="pick" data-mode="solar">Solar</button>':B[S.ask]&&S.d?B[S.ask]():'';
   document.body.dataset.m=MOD||'camp';escSync();$('modes').hidden=!MOD;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===MOD);
   $('try').style.display=$('try').innerHTML?'':'none';
   const d=S.d,c=(l,v)=>`<dt>${l}</dt><dd class="${v?'':'no'}">${v?esc(v):'lipsește'}</dd>`;
-  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod||(d.tip?d.tip+' (care?)':''))+c('Cât',d.bare?fmt(d.bare)+' (ce?)':dose(d))+c('Cultură',d.cult)+c('Suprafață',d.ha&&area(d.ha,d.s))+c('Unde',d.parc)+(d.s||d.ag?c('Pentru',d.ag==='-'?'nespus':d.ag):'')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Caietul e gol. Apasă microfonul și spune ce ai stropit, apoi apasă DA.</p>';
+  $('draft').innerHTML=d?`<h3 style="margin-bottom:8px">Se scrie acum</h3><dl>${c('Produs',d.prod||(d.tip?d.tip+' (care?)':''))+c('Cât',d.bare?fmt(d.bare)+' (ce?)':dose(d))+c('Cultură',d.cult)+c('Suprafață',(d.ha||d.noha)&&area(d.ha,d.s))+c('Unde',d.parc)+(d.s||d.ag?c('Pentru',d.ag==='-'?'nespus':d.ag):'')+c('Când',d.data+(d.ora?', ora '+d.ora:''))}</dl>`:S.rows.length?'':'<p>Caietul e gol. Apasă microfonul și spune ce ai stropit, apoi apasă DA.</p>';
   $('rows').innerHTML=S.rows.map((r,i)=>`<div class="row"><div><b>${esc(r.prod)}, ${esc(r.doza)}</b><br>${esc(r.cult)}, ${area(r.ha,r.s)}${r.parc?', '+esc(r.parc):''}${r.ag&&r.ag!=='-'?'<br>Pentru: '+esc(r.ag):''}<br><span class="small">${esc(r.data)}${r.ora?', ora '+esc(r.ora):''}</span></div><button type="button" data-del="${i}" aria-label="Șterge rândul ${i+1}">Șterge</button></div>`).join('');
+  for(const a of document.querySelectorAll('.wa.gata'))a.hidden=!S.rows.length;
   $('cnt').textContent=S.rows.length===1?'1 scris':S.rows.length+' scrise';
   store('rows',JSON.stringify(S.rows));
   $('open').querySelector('span').textContent=S.rows.length?`Vezi caietul (${S.rows.length})`:'Vezi caietul';
@@ -264,19 +270,19 @@ $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if
 $('reset').addEventListener('click',()=>{S={...S,edit:false,log:[],d:null,ask:'',rows:[],ex:0};$('note').textContent='';draw()});
 $('copy').addEventListener('click',async()=>{
   if(!S.rows.length){$('note').textContent='Caietul e gol. Apasă întâi DA la un rând.';return}
-  const t=[['Produs','Cantitate','Parcelă','Cultură','Suprafață (ha)','Data','Ora','Pentru'],...S.rows.map(r=>[r.prod,r.doza,r.parc||'',r.cult,fmt(r.ha),r.data,r.ora||'',r.ag&&r.ag!=='-'?r.ag:''])].map(r=>r.join('\t')).join('\n');
+  const t=[['Produs','Cantitate','Parcelă','Cultură','Suprafață (ha)','Data','Ora','Pentru'],...S.rows.map(r=>[r.prod,r.doza,r.parc||'',r.cult,r.ha?fmt(r.ha):'',r.data,r.ora||'',r.ag&&r.ag!=='-'?r.ag:''])].map(r=>r.join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);$('note').textContent='Copiat. Îl poți lipi într-un tabel.'}catch{$('note').textContent='Telefonul nu a permis copierea.'}});
 /* Foaia cu coloanele din Anexa 2 la HG 325/2025. Ce nu s-a spus ramane gol, pentru completat de mana. */
 const LN=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
 const iso=t=>{const m=/(\d+) (\S+) (\d{4})/.exec(t)||[];return m[3]?[m[3],String(LN.indexOf(m[2])+1).padStart(2,'0'),m[1].padStart(2,'0')]:['','','']};
 const mine=()=>S.rows.filter(r=>!!r.s===(MOD==='solar')).map((r,i)=>[iso(r.data).join('')+String(9999-i),r]).sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]);
 const q4=(q,u)=>q?(u==='ml'||u==='g'?q/1000:q).toLocaleString('ro-RO',{maximumFractionDigits:4})+' '+(u==='ml'||u==='l'?'l':'kg'):'';
-const used1=d=>!d?'':d.per==='total'&&d.ha?uname(Math.round(d.q/d.ha*100)/100,d.u)+' la hectar':d.per==='apa'?uname(d.q,d.u)+(d.apa?' la '+fmt(d.apa)+' litri de apă':' la pompă'):dose(d);
+const used1=d=>!d||d.noq?'':d.per==='total'&&d.ha?uname(Math.round(d.q/d.ha*100)/100,d.u)+' la hectar':d.per==='apa'?uname(d.q,d.u)+(d.apa?' la '+fmt(d.apa)+' litri de apă':' la pompă'):dose(d);
 function sheet(){
   const W=[0,1,2].map(i=>$('w'+i).value.trim()),R=mine(),dots='...............................................',e=(n=1)=>'<td></td>'.repeat(n);
   $('paper').innerHTML=`<p>........................................, data ...........................</p><p>Nr. ......................................</p><p>Persoana juridică/PFA/II/IF/PF: ${esc(W[0])||dots}</p><p>Sediul (comuna, judeţul): ${esc(W[1])||dots}</p><p>Ferma (nume/număr, adresă): ${esc(W[2])||dots}</p>
   <h4>REGISTRU<br>de evidenţă a tratamentelor cu produse de protecţie a plantelor</h4>
-  <table><colgroup>${[9.5,11.5,8.5,9.5,11.5,14,7.5,8,10,8.5,9].map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr><th rowspan="2">Data efectuării tratamentului (ziua, luna, anul)</th><th rowspan="2">Cultura şi locul unde este situat terenul</th><th rowspan="2">Timpul aplicării/ Fenofaza culturii</th><th colspan="5">Tratamentul efectuat</th><th rowspan="2">Numele şi prenumele persoanei responsabile de efectuarea tratamentului, semnătura</th><th rowspan="2">Data începerii recoltării produsului agricol</th><th rowspan="2">Nr. şi data documentului prin care s-a dat în consum populaţiei</th></tr><tr><th>Agentul de dăunare: boli/ dăunători/ buruieni</th><th>Denumire ppp folosit</th><th>Doza omologată/ Doza folosită</th><th>Suprafaţa (ha)</th><th>Cantităţi utilizate (kg, l)</th></tr></thead><tbody>${R.map(r=>`<tr><td>${iso(r.data).reverse().join('.')}</td><td>${esc(r.cult)}${r.parc&&!/nespus/.test(r.parc)?', '+esc(r.parc):''}</td><td>${r.ora?'ora '+esc(r.ora):''}</td><td>${r.ag&&r.ag!=='-'?esc(r.ag):''}</td><td>${/nume nespus/.test(r.prod)?'':esc(r.prod)}</td><td>............ /<br>${esc(r.d?used1(r.d):r.doza)}</td><td>${r.ha.toLocaleString('ro-RO',{maximumFractionDigits:4})}</td><td>${r.d?q4(used(r.d),r.d.u):''}</td><td>${esc(W[0])}</td><td></td><td></td></tr>`).join('')}${('<tr>'+e(11)+'</tr>').repeat(Math.max(2,7-R.length))}</tbody></table>
+  <table><colgroup>${[9.5,11.5,8.5,9.5,11.5,14,7.5,8,10,8.5,9].map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr><th rowspan="2">Data efectuării tratamentului (ziua, luna, anul)</th><th rowspan="2">Cultura şi locul unde este situat terenul</th><th rowspan="2">Timpul aplicării/ Fenofaza culturii</th><th colspan="5">Tratamentul efectuat</th><th rowspan="2">Numele şi prenumele persoanei responsabile de efectuarea tratamentului, semnătura</th><th rowspan="2">Data începerii recoltării produsului agricol</th><th rowspan="2">Nr. şi data documentului prin care s-a dat în consum populaţiei</th></tr><tr><th>Agentul de dăunare: boli/ dăunători/ buruieni</th><th>Denumire ppp folosit</th><th>Doza omologată/ Doza folosită</th><th>Suprafaţa (ha)</th><th>Cantităţi utilizate (kg, l)</th></tr></thead><tbody>${R.map(r=>`<tr><td>${iso(r.data).reverse().join('.')}</td><td>${/nespus/.test(r.cult)?'':esc(r.cult)}${r.parc&&!/nespus/.test(r.parc)?', '+esc(r.parc):''}</td><td>${r.ora?'ora '+esc(r.ora):''}</td><td>${r.ag&&r.ag!=='-'?esc(r.ag):''}</td><td>${/nume nespus/.test(r.prod)?'':esc(r.prod)}</td><td>............ /<br>${esc(r.d?used1(r.d):r.doza)}</td><td>${r.ha?r.ha.toLocaleString('ro-RO',{maximumFractionDigits:4}):''}</td><td>${r.d?q4(used(r.d),r.d.u):''}</td><td>${esc(W[0])}</td><td></td><td></td></tr>`).join('')}${('<tr>'+e(11)+'</tr>').repeat(Math.max(2,7-R.length))}</tbody></table>
   <div class="foot"><div>Semnătura solicitantului<br>.......................................</div><div>Avizat<br>Oficiul Fitosanitar<br>.......................................</div></div>
   <small>Scris cu Caietul Vorbit, aplicație de probă. Verifică fiecare rând înainte să semnezi. Coloanele sunt cele din Anexa nr. 2 la HG nr. 325/2025.</small>`;
 }
